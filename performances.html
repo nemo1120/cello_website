@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Past Performances | Katrina Agate</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Gallery styling contained entirely within this page -->
+    <style>
+        .performance-gallery {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+            background: #252725;
+        }
+
+        .performance-gallery .gallery-slide {
+            display: none;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .performance-gallery .gallery-slide.active {
+            display: block;
+        }
+
+        .performance-gallery .gallery-slide img,
+        .performance-gallery .gallery-slide video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .performance-gallery .gallery-slide video {
+            object-fit: contain;
+            background: #252725;
+        }
+
+        .performance-gallery .gallery-slide img.frame-candles {
+            object-position: center 26%;
+        }
+
+        .performance-gallery .gallery-slide img.frame-lower {
+            object-position: center 78%;
+        }
+
+        .performance-card .performance-gallery::after {
+            content: none;
+        }
+
+        /* Stack the caption under the picture, matching the video cards. */
+        .performance-card {
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .performance-card .performance-gallery {
+            position: relative;
+            inset: auto;
+            flex: none;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+        }
+
+        .performance-card .card-overlay {
+            position: relative;
+            inset: auto;
+            background: transparent;
+        }
+
+        .performance-card .card-overlay .date,
+        .performance-card .card-overlay p {
+            color: inherit;
+        }
+
+        .performance-card .card-overlay .date {
+            opacity: 0.65;
+        }
+
+        .performance-card .card-overlay .card-note {
+            margin: 12px 0 0;
+            max-width: 40rem;
+            font-size: 0.95rem;
+            line-height: 1.55;
+        }
+
+        .performance-card:has(.gallery-slide.active video) .gallery-counter {
+            top: 12px;
+            bottom: auto;
+        }
+
+        .gallery-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: rgba(30, 30, 30, 0.65);
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: grid;
+            place-items: center;
+            transition: background 0.2s ease;
+        }
+
+        .gallery-arrow:hover {
+            background: rgba(30, 30, 30, 0.9);
+        }
+
+        .gallery-arrow.prev {
+            left: 12px;
+        }
+
+        .gallery-arrow.next {
+            right: 12px;
+        }
+
+        .gallery-counter {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            z-index: 10;
+            background: rgba(30, 30, 30, 0.75);
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+            border-radius: 20px;
+        }
+
+        .archive-hero {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            min-height: 520px;
+            overflow: hidden;
+            background: #1c1a17;
+        }
+
+        .archive-hero-photo {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            object-fit: cover;
+            object-position: center 42%;
+        }
+
+        .archive-hero-shade {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(90deg, rgba(243, 240, 232, 0.94) 0%, rgba(243, 240, 232, 0.9) 26%, rgba(243, 240, 232, 0.42) 46%, rgba(243, 240, 232, 0.08) 68%, rgba(243, 240, 232, 0) 100%);
+        }
+
+        .archive-hero-copy {
+            position: relative;
+            z-index: 2;
+            padding: clamp(64px, 9vw, 120px) 0;
+        }
+
+        .archive-hero .eyebrow {
+            color: #5c675c;
+        }
+
+        .archive-hero .intro-copy {
+            max-width: 21rem;
+            color: #252923;
+        }
+
+        @media (max-width: 720px) {
+            .archive-hero {
+                align-items: flex-end;
+                min-height: 92vh;
+            }
+
+            .archive-hero-photo {
+                object-position: center 22%;
+            }
+
+            .archive-hero-shade {
+                background: linear-gradient(180deg, rgba(243, 240, 232, 0) 0%, rgba(243, 240, 232, 0.12) 30%, rgba(243, 240, 232, 0.9) 52%, rgba(243, 240, 232, 0.96) 100%);
+            }
+
+            .archive-hero-copy {
+                padding: 46vh 0 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="brand" href="index.html">Katrina Agate</a>
+            <div class="nav-links">
+                <a href="about.html">ABOUT</a>
+                <a href="media.html">MEDIA</a>
+                <a href="performances.html" class="active">PAST PERFORMANCES</a>
+                <a href="contact.html">CONTACT</a>
+            </div>
+        </nav>
+    </header>
+
+    <header class="archive-hero">
+        <img class="archive-hero-photo" src="assets/images/2024/DSC00015.JPG"
+            alt="Katrina Agate performing on stage with cello">
+        <div class="archive-hero-shade" aria-hidden="true"></div>
+        <div class="wrap archive-hero-copy">
+            <div class="eyebrow">03 / PERFORMANCE ARCHIVE</div>
+            <p class="intro-copy">
+                Given my love of scrapbooking, it comes as no surprise I would find a way to include a digital scrapbook
+                on my website.
+                Below you'll find short clips and images from a subset of the concerts, collaborations, recordings, and
+                events I've been lucky to be a part of in recent years.
+                With Santa Barbara's active music scene, I'm fortunate enough to have music activities most weeks--I do
+                not, however, always remember to document said activities with photos or videos.
+                The set below are from moments I do have documentation for. I hope you enjoy a small peek into my
+                musical life!
+            </p>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="section">
+            <div class="section-heading">
+                <h2>Selected moments</h2>
+                <span class="eyebrow">IMAGE / VIDEO JOURNAL</span>
+            </div>
+
+
+            <div class="performance-grid">
+
+                <!-- Performance 1 -->
+                <article class="performance-card">
+                    <div class="card-image performance-gallery">
+
+                        <div class="gallery-slide active">
+                            <video controls playsinline preload="metadata">
+                                <source src="assets/images/2026/NoelleRecordings/Gliere1.mov" type="video/mp4">
+                            </video>
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <video controls playsinline preload="metadata">
+                                <source src="assets/images/2026/NoelleRecordings/Gliere2.mov" type="video/mp4">
+                            </video>
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <video controls playsinline preload="metadata">
+                                <source src="assets/images/2026/NoelleRecordings/Ravel1.mov" type="video/mp4">
+                            </video>
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <video controls playsinline preload="metadata">
+                                <source src="assets/images/2026/NoelleRecordings/RavelMiddleSectionClip.mov" type="video/mp4">
+                            </video>
+                        </div>
+
+                        <div class="gallery-slide">
+                            <img class="frame-lower" src="assets/images/2026/NoelleRecordings/FullSizeRender.jpg" alt="Concert photo 2">
+                        </div>
+
+                        <button class="gallery-arrow prev" aria-label="Previous media">&#8592;</button>
+                        <button class="gallery-arrow next" aria-label="Next media">&#8594;</button>
+                        <div class="gallery-counter">1 / 2</div>
+                    </div>
+
+                    <div class="card-overlay">
+                        <span class="date">JUNE · 2026</span>
+                        <h3>Recording Project</h3>
+                        <p>Santa Barbara</p>
+                        <p class="card-note">One of my musician friends visited me in Santa Barbara this summer. 
+                            Naturally, a fun recording project ensued. After a few rehearsals, we pulled together a short program. 
+                            Clips here include the frightening first movement of Ravel's Violin Cello Sonata and a movement from 
+                            Gliere's Violin Cello Duets. A stop at McConnell's Ice Cream post-recording session was a must. 
+                        </p>
+                    </div>
+                </article>
+
+                <article class="performance-card">
+                    <div class="card-image performance-gallery">
+
+                        <div class="gallery-slide active">
+                            <video controls playsinline preload="metadata">
+                                <source src="assets/images/2026/Like_two_sinking_suns_excerpt1.mp4" type="video/mp4">
+                            </video>
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <video controls playsinline preload="metadata">
+                                <source src="assets/images/2026/Like_two_sinking_suns_excerpt2.mp4" type="video/mp4">
+                            </video>
+                        </div>
+
+                        <div class="gallery-slide">
+                            <img src="assets/images/2026/SinkingSuns2.JPG" alt="Concert photo 2">
+                        </div>
+
+                        <button class="gallery-arrow prev" aria-label="Previous photo">&#8592;</button>
+                        <button class="gallery-arrow next" aria-label="Next photo">&#8594;</button>
+                        <div class="gallery-counter">1 / 2</div>
+                    </div>
+
+                    <div class="card-overlay">
+                        <span class="date">APRIL · 2026</span>
+                        <h3>Concert / We are too tired, like two sinking suns</h3>
+                        <p>Santa Barbara</p>
+                        <p class="card-note">Over the course of several months, I worked with composer Yvonne Yuan on
+                            her multimedia work, "We are too tired, like two sinking suns.", for two cellos and live
+                            electronics.
+                            The work featured experimental cello techniques (using plastic knives as bows, wrapping
+                            band-aids around the bow for percussive effects, etc.!) Each sound, prop, and gestures were
+                            metaphors for the feeling of burning out.
+                            It was inspiring to work with a composer with such a clear vision and who meticulously
+                            crafted the score to a story.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="performance-card">
+                    <div class="card-image performance-gallery">
+
+                        <div class="gallery-slide active">
+                            <img class="frame-candles" src="assets/images/2025/CandlelightPhoto1.JPG"
+                                alt="Candlelight concert">
+                        </div>
+
+                        <div class="gallery-slide">
+                            <img src="assets/images/2025/CandlelightPhoto2.JPG" alt="Festival photo 2">
+                        </div>
+
+                        <div class="gallery-slide">
+                            <img src="assets/images/2025/IMG_7621.jpg" alt="Candlelight concert photo">
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <video controls playsinline preload="metadata">
+                                <source src="assets/images/2025/LOTR_clip.MP4" type="video/mp4">
+                            </video>
+                        </div>
+
+                        <button class="gallery-arrow prev" aria-label="Previous photo">&#8592;</button>
+                        <button class="gallery-arrow next" aria-label="Next photo">&#8594;</button>
+                        <div class="gallery-counter">1 / 2</div>
+                    </div>
+
+                    <div class="card-overlay">
+                        <span class="date"> 2026 · 2025 · 2024</span>
+                        <h3>Candlelight Concerts</h3>
+                        <p>SLO</p>
+                        <p class="card-note">I regularly perform in Fever's Candlelight Concert series with other
+                            members of the Santa Barbara String Quartet.
+                            We have gotten to perform a number of their themed concerts, which have included works by Hans Zimmer, music from "Lord of The Rings", Vivaldi's Four Seasons, and much more.
+                            Very fun evenings with my musician friends!
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Performance 4 -->
+                <article class="performance-card">
+                    <div class="card-image performance-gallery">
+
+                        <div class="gallery-slide active">
+                            <img src="assets/images/gig-photos/E45497EF-8276-4FDB-B743-647C74B85EDB.JPG"
+                                alt="New music project photo 1">
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <img src="assets/images/gig-photos/PXL_20231210_000619413.JPG"
+                                alt="New music project photo 1">
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <img src="assets/images/gig-photos/IMG_2978.jpg" alt="New music project photo 1">
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <img src="assets/images/gig-photos/1000052415.JPG" alt="New music project photo 1">
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <img src="assets/images/gig-photos/image000001.jpg" alt="New music project photo 1">
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <img src="assets/images/gig-photos/IMG_7988.jpg" alt="New music project photo 1">
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <img src="assets/images/gig-photos/IMG_3421.jpg"
+                                alt="Private event photo">
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <img src="assets/images/gig-photos/PXL_20240721_032653461.JPG"
+                                alt="New music project photo 1">
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <img src="assets/images/gig-photos/PXL_20241128_200953249.jpg"
+                                alt="New music project photo 1">
+                        </div>
+
+                        <button class="gallery-arrow prev" aria-label="Previous media">&#8592;</button>
+                        <button class="gallery-arrow next" aria-label="Next media">&#8594;</button>
+                        <div class="gallery-counter">1 / 2</div>
+                    </div>
+
+                    <div class="card-overlay">
+                        <span class="date">2026 · 2025 · 2024</span>
+                        <h3>Private Events</h3>
+                        <p>Santa Barbara</p>
+                        <p class="card-note">Living in a picturesque and weather-friendly city like Santa Barbara means
+                            the opportunity to play at events most weeks year-round! Bridgerton-themed balls, celebrity
+                            MC'd events, distinguished animal guests...I've had a lot of fun over the years! Enjoy a short
+                            collection of photos and snippets from events over the years.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="performance-card">
+                    <div class="card-image performance-gallery">
+
+                        <div class="gallery-slide active">
+                            <img src="assets/images/2024/IMG_6438.JPG" alt="">
+                        </div>
+
+                        <div class="gallery-slide">
+                            <img src="assets/images/2024/IMG_6435.jpg" alt="">
+                        </div>
+
+                        <div class="gallery-slide">
+                            <img src="assets/images/2024/DSC00015.JPG" alt="">
+                        </div>
+
+                        <div class="gallery-slide active">
+                            <video controls playsinline preload="metadata">
+                                <source src="assets/images/2024/CarnegieClip.mp4" type="video/mp4">
+                            </video>
+                        </div>
+
+                        <button class="gallery-arrow prev" aria-label="Previous photo">&#8592;</button>
+                        <button class="gallery-arrow next" aria-label="Next photo">&#8594;</button>
+                        <div class="gallery-counter">1 / 2</div>
+                    </div>
+
+                    <div class="card-overlay">
+                        <span class="date">October · 2024</span>
+                        <h3>Recital</h3>
+                        <p>Weill Recital Hall, Carnegie Hall</p>
+                        <p class="card-note">Getting to play at Carnegie Hall was a bucket list activity, so naturally,
+                            when the chance arose, I had to plan a short New York trip! It is such a beautiful concert
+                            hall and performing there was incredible. Sightseeing around New York and enjoying frequent
+                            pizza stops was also pretty great!</p>
+                    </div>
+                </article>
+
+                
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span>© 2026 Katrina Agate</span>
+            <span>PAST PERFORMANCES</span>
+        </div>
+    </footer>
+
+    <!-- Gallery functionality contained entirely within this page -->
+    <script>
+        document.querySelectorAll(".performance-gallery").forEach(gallery => {
+            const slides = gallery.querySelectorAll(".gallery-slide");
+            const prevButton = gallery.querySelector(".gallery-arrow.prev");
+            const nextButton = gallery.querySelector(".gallery-arrow.next");
+            const counter = gallery.querySelector(".gallery-counter");
+
+            let currentIndex = 0;
+
+            function showSlide(index) {
+                gallery.querySelectorAll("video").forEach(video => {
+                    video.pause();
+                });
+
+                slides.forEach(slide => slide.classList.remove("active"));
+
+                currentIndex = (index + slides.length) % slides.length;
+
+                slides[currentIndex].classList.add("active");
+
+                if (counter) {
+                    counter.textContent = `${currentIndex + 1} / ${slides.length}`;
+                }
+            }
+
+            showSlide(0);
+
+            if (slides.length <= 1) {
+                if (prevButton) prevButton.style.display = "none";
+                if (nextButton) nextButton.style.display = "none";
+                if (counter) counter.style.display = "none";
+            }
+
+            if (prevButton) {
+                prevButton.addEventListener("click", event => {
+                    event.stopPropagation();
+                    showSlide(currentIndex - 1);
+                });
+            }
+
+            if (nextButton) {
+                nextButton.addEventListener("click", event => {
+                    event.stopPropagation();
+                    showSlide(currentIndex + 1);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Contact | Katrina Agate</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-hero {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            min-height: 520px;
+            overflow: hidden;
+            background: #1c1a17;
+        }
+
+        .page-hero-photo {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            object-fit: cover;
+            object-position: center 45%;
+        }
+
+        .page-hero-shade {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(90deg, rgba(243, 240, 232, 0.94) 0%, rgba(243, 240, 232, 0.9) 26%, rgba(243, 240, 232, 0.42) 46%, rgba(243, 240, 232, 0.08) 68%, rgba(243, 240, 232, 0) 100%);
+        }
+
+        .page-hero-copy {
+            position: relative;
+            z-index: 2;
+            padding: clamp(64px, 9vw, 120px) 0;
+        }
+
+        .page-hero .eyebrow {
+            color: #5c675c;
+        }
+
+        .page-hero .contact-title {
+            font-family: var(--serif);
+            font-weight: 400;
+            letter-spacing: -0.055em;
+            line-height: 1.02;
+            text-transform: none;
+            color: #252923;
+            max-width: 9ch;
+            margin: 12px 0 18px;
+            font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+        }
+
+        .page-hero .intro-copy,
+        .page-hero .contact-links {
+            max-width: 21rem;
+            color: #252923;
+        }
+
+        .page-hero .contact-links a {
+            color: #252923;
+        }
+
+        @media (max-width: 720px) {
+            .page-hero {
+                align-items: flex-end;
+                min-height: 78vh;
+            }
+
+            .page-hero-shade {
+                background: linear-gradient(180deg, rgba(243, 240, 232, 0) 0%, rgba(243, 240, 232, 0.12) 28%, rgba(243, 240, 232, 0.9) 50%, rgba(243, 240, 232, 0.96) 100%);
+            }
+
+            .page-hero-copy {
+                padding: 34vh 0 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="brand" href="index.html">Katrina Agate</a>
+            <div class="nav-links">
+                <a href="about.html">ABOUT</a>
+                <a href="media.html">MEDIA</a>
+                <a href="performances.html">PAST PERFORMANCES</a>
+                <a href="contact.html" class="active">CONTACT</a>
+            </div>
+        </nav>
+    </header>
+
+    <header class="page-hero">
+        <img class="page-hero-photo hall" src="assets/images/2024/IMG_6435.jpg" alt="Katrina Agate on stage at Carnegie Hall">
+        <div class="page-hero-shade" aria-hidden="true"></div>
+        <div class="wrap page-hero-copy">
+            <div class="eyebrow">04 / CONTACT</div>
+            <h1 class="contact-title">Get in<br>touch.</h1>
+            <p class="intro-copy">
+                For bookings, collaborations, cello lessons, to say hello, or any questions, please reach out by email.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:klagate@gmail.com">klagate@gmail.com ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span>© 2026 Katrina Agate</span>
+            <span>CONTACT</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Media | Katrina Agate</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-hero {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            min-height: 520px;
+            overflow: hidden;
+            background: #1c1a17;
+        }
+
+        .page-hero-photo {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            object-fit: cover;
+            object-position: center 24%;
+        }
+
+        .page-hero-shade {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(90deg, rgba(243, 240, 232, 0.94) 0%, rgba(243, 240, 232, 0.9) 26%, rgba(243, 240, 232, 0.42) 46%, rgba(243, 240, 232, 0.08) 68%, rgba(243, 240, 232, 0) 100%);
+        }
+
+        .page-hero-copy {
+            position: relative;
+            z-index: 2;
+            padding: clamp(64px, 9vw, 120px) 0;
+        }
+
+        .page-hero .eyebrow {
+            color: #5c675c;
+        }
+
+        .page-hero h1 {
+            font-family: var(--serif);
+            font-weight: 400;
+            letter-spacing: -0.055em;
+            line-height: 1.02;
+            text-transform: none;
+            color: #252923;
+            max-width: 9ch;
+            margin: 12px 0 18px;
+            font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+        }
+
+        .page-hero h1 .outline {
+            color: transparent;
+            -webkit-text-stroke: 1px #252923;
+        }
+
+        .page-hero .intro-copy {
+            max-width: 21rem;
+            color: #252923;
+        }
+
+        @media (max-width: 720px) {
+            .page-hero {
+                align-items: flex-end;
+                min-height: 92vh;
+            }
+
+            .page-hero-photo {
+                object-position: center 22%;
+            }
+
+            .page-hero-shade {
+                background: linear-gradient(180deg, rgba(243, 240, 232, 0) 0%, rgba(243, 240, 232, 0.12) 30%, rgba(243, 240, 232, 0.9) 52%, rgba(243, 240, 232, 0.96) 100%);
+            }
+
+            .page-hero-copy {
+                padding: 42vh 0 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="nav"><a class="brand" href="index.html">Katrina Agate</a>
+            <div class="nav-links"><a href="about.html">ABOUT</a><a href="media.html" class="active">MEDIA</a><a
+                    href="performances.html">PAST PERFORMANCES</a><a href="contact.html">CONTACT</a></div>
+        </nav>
+    </header>
+    <header class="page-hero">
+        <img class="page-hero-photo" src="assets/images/2025/CandlelightPhoto1.JPG" alt="Katrina Agate performing with cello">
+        <div class="page-hero-shade" aria-hidden="true"></div>
+        <div class="wrap page-hero-copy">
+            <div class="eyebrow">02 / MEDIA</div>
+            <p class="intro-copy">Selected performances, recordings, and collaborations. Each video is paired with a few
+                words about the music and the moment.</p>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="section video-list">
+            <article class="video-feature">
+                <div class="video-frame"><span class="frame-label">VIDEO 01 / INSERT EMBED</span></div>
+                <div class="video-copy">
+                    <div class="eyebrow">SOLO / RECITAL</div>
+                    <h2>Music in its own space</h2>
+                    <p>A short description of this performance: the piece, the setting, what drew you to the music, or a
+                        detail listeners might enjoy hearing. Embed your video by replacing this placeholder with a
+                        YouTube or Vimeo iframe.</p>
+                    <p class="smallprint">COMPOSER · WORK · DATE</p>
+                </div>
+            </article>
+            <article class="video-feature">
+                <div class="video-frame"><span class="frame-label">VIDEO 02 / INSERT EMBED</span></div>
+                <div class="video-copy">
+                    <div class="eyebrow">CHAMBER MUSIC</div>
+                    <h2>In conversation</h2>
+                    <p>Describe the ensemble and collaborators, the work performed, and the particular energy or idea
+                        behind this performance. The alternating layout gives each video its own rhythm on the page.</p>
+                    <p class="smallprint">COMPOSER · WORK · COLLABORATORS</p>
+                </div>
+            </article>
+            <article class="video-feature">
+                <div class="video-frame"><span class="frame-label">VIDEO 03 / INSERT EMBED</span></div>
+                <div class="video-copy">
+                    <div class="eyebrow">EVENTS</div>
+                    <h2>Another perspective</h2>
+                    <p>Use this space for orchestral footage, contemporary work, a behind-the-scenes clip, or a
+                        contrasting musical project. A short editorial note keeps the page personal rather than simply
+                        listing links.</p>
+                    <p class="smallprint">PROJECT · VENUE · DATE</p>
+                </div>
+            </article>
+        </section>
+        <section class="section">
+            <p class="smallprint">TIP: YOUTUBE AND VIMEO EMBEDS CAN BE ADDED IN PLACE OF THE VIDEO PLACEHOLDERS. KEEP
+                THE DESCRIPTIONS SHORT AND SPECIFIC.</p>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="wrap"><span>© 2026 YOUR NAME</span><span>MEDIA</span></div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
