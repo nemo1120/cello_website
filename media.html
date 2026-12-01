@@ -5,7 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Media | Katrina Agate</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="stylesheet" href="style.css?v=29">
     <style>
         .page-hero {
             position: relative;
@@ -20,12 +21,14 @@
         .page-hero-photo {
             position: absolute;
             inset: 0;
+            left: 5%;
+            right: auto;
             z-index: 0;
-            width: 100%;
+            width: 108%;
             height: 100%;
             max-width: none;
             object-fit: cover;
-            object-position: center 24%;
+            object-position: left 25%;
         }
 
         .page-hero-shade {
@@ -42,7 +45,7 @@
         }
 
         .page-hero .eyebrow {
-            color: #5c675c;
+            color: var(--tech);
         }
 
         .page-hero h1 {
@@ -67,6 +70,18 @@
             color: #252923;
         }
 
+        .video-frame:has(iframe)::before {
+            content: none;
+        }
+
+        .video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
         @media (max-width: 720px) {
             .page-hero {
                 align-items: flex-end;
@@ -74,7 +89,9 @@
             }
 
             .page-hero-photo {
-                object-position: center 22%;
+                left: 3%;
+                width: 106%;
+                object-position: left 22%;
             }
 
             .page-hero-shade {
@@ -96,41 +113,63 @@
         </nav>
     </header>
     <header class="page-hero">
-        <img class="page-hero-photo" src="assets/images/2025/CandlelightPhoto1.JPG" alt="Katrina Agate performing with cello">
+        <img class="page-hero-photo" src="assets/images/MaMasterclass.jpg" alt="Katrina Agate performing with cello">
         <div class="page-hero-shade" aria-hidden="true"></div>
         <div class="wrap page-hero-copy">
-            <div class="eyebrow">02 / MEDIA</div>
-            <p class="intro-copy">Selected performances, recordings, and collaborations. Each video is paired with a few
-                words about the music and the moment.</p>
+            <div class="heading-with-mark" data-reveal>
+                <img class="word-mark" src="assets/images/MinimalistCellist-line.png" alt="" aria-hidden="true">
+                <div>
+                    <div class="eyebrow">02 / MEDIA</div>
+                    <p class="intro-copy">Selected performances, recordings, and collaborations. Each video is paired with a few
+                        words about the music and the moment.</p>
+                </div>
+            </div>
         </div>
     </header>
     <main class="wrap">
         <section class="section video-list">
-            <article class="video-feature">
-                <div class="video-frame"><span class="frame-label">VIDEO 01 / INSERT EMBED</span></div>
+            <article class="video-feature" data-reveal>
+                <div class="video-frame">
+                    <iframe src="https://www.youtube.com/embed/ZlVZdM5kMp4?rel=0"
+                        title="Cassadó Solo Cello Suite — Mvmt. 1"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+                </div>
                 <div class="video-copy">
-                    <div class="eyebrow">SOLO / RECITAL</div>
-                    <h2>Music in its own space</h2>
+                    <div class="eyebrow eyebrow-mark"><img class="motif motif-clef" src="assets/images/motif-clef.svg" alt="" aria-hidden="true">SOLO</div>
+                    <h2>Cassadó Solo Cello Suite — Mvmt. 1</h2>
                     <p>A short description of this performance: the piece, the setting, what drew you to the music, or a
                         detail listeners might enjoy hearing. Embed your video by replacing this placeholder with a
                         YouTube or Vimeo iframe.</p>
-                    <p class="smallprint">COMPOSER · WORK · DATE</p>
+                    <p class="smallprint">Gaspard Cassadó · Solo Cello Suite</p>
                 </div>
             </article>
-            <article class="video-feature">
-                <div class="video-frame"><span class="frame-label">VIDEO 02 / INSERT EMBED</span></div>
+            <article class="video-feature" data-reveal>
+                <div class="video-frame">
+                    <iframe src="https://www.youtube.com/watch?v=PGFBOQ4zF1o&t=1s"
+                        title="In conversation"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                </div>
                 <div class="video-copy">
-                    <div class="eyebrow">CHAMBER MUSIC</div>
-                    <h2>In conversation</h2>
-                    <p>Describe the ensemble and collaborators, the work performed, and the particular energy or idea
-                        behind this performance. The alternating layout gives each video its own rhythm on the page.</p>
-                    <p class="smallprint">COMPOSER · WORK · COLLABORATORS</p>
+                    <div class="eyebrow eyebrow-mark"><img class="motif motif-cello" src="assets/images/motif-cello.svg" alt="" aria-hidden="true">CHAMBER MUSIC</div>
+                    <h2>We are too tired, like two sinking suns</h2>
+                    <p>This was a project I worked on with composer Yvonne Yuan, where we collaborated to create a multimedia performance of her work, "We are too tired, like two sinking suns." 
+                        To read more about the project and listen to clips outside of those shown in the trailer above, see the "Past Performances" page.
+                    </p>
+                    <p class="smallprint">Yvonne Yuan · We are too tired, like two sinking suns</p>
                 </div>
             </article>
-            <article class="video-feature">
-                <div class="video-frame"><span class="frame-label">VIDEO 03 / INSERT EMBED</span></div>
+            <article class="video-feature" data-reveal>
+                <div class="video-frame">
+                    <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID_3"
+                        title="Another perspective"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                </div>
                 <div class="video-copy">
-                    <div class="eyebrow">EVENTS</div>
+                    <div class="eyebrow eyebrow-mark"><img class="motif motif-clef" src="assets/images/motif-clef.svg" alt="" aria-hidden="true">EVENTS</div>
                     <h2>Another perspective</h2>
                     <p>Use this space for orchestral footage, contemporary work, a behind-the-scenes clip, or a
                         contrasting musical project. A short editorial note keeps the page personal rather than simply
@@ -140,14 +179,14 @@
             </article>
         </section>
         <section class="section">
-            <p class="smallprint">TIP: YOUTUBE AND VIMEO EMBEDS CAN BE ADDED IN PLACE OF THE VIDEO PLACEHOLDERS. KEEP
-                THE DESCRIPTIONS SHORT AND SPECIFIC.</p>
+            <p class="smallprint">TO CHANGE A VIDEO, REPLACE VIDEO_ID IN THE EMBED WITH THE ID FROM THE YOUTUBE LINK.
+                A LINK LIKE YOUTUBE.COM/WATCH?V=ABC123 OR YOUTU.BE/ABC123 USES ABC123.</p>
         </section>
     </main>
     <footer class="footer">
-        <div class="wrap"><span>© 2026 YOUR NAME</span><span>MEDIA</span></div>
+        <div class="wrap"><span>© 2026 YOUR NAME</span><img class="motif motif-cello" src="assets/images/motif-cello.svg" alt="" aria-hidden="true"><span>MEDIA</span></div>
     </footer>
-    <script src="script.js"></script>
+    <script src="script.js?v=21"></script>
 </body>
 
 </html>

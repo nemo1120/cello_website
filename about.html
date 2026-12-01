@@ -6,18 +6,52 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>About | Katrina Agate</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=29">
     <style>
-        .page-intro {
-            padding-bottom: 0;
-            margin-bottom: 0;
+        .about-feature {
+            padding-top: clamp(40px, 6vw, 72px);
+            padding-bottom: clamp(48px, 8vw, 96px);
         }
 
-        .about-grid.section {
-            padding-top: 0;
-            padding-bottom: 0;
-            margin-top: 0;
-            margin-bottom: 0;
+        .about-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bluewash);
+            border: 1px solid rgba(91, 126, 138, 0.16);
+            border-radius: 28px;
+            padding: clamp(16px, 2.2vw, 26px) clamp(16px, 2.2vw, 26px) clamp(22px, 2.8vw, 32px);
+            box-shadow: 0 16px 40px rgba(37, 41, 35, 0.05);
+        }
+
+        .about-card .about-image {
+            width: 100%;
+            height: auto;
+            max-width: none;
+            aspect-ratio: auto;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 18px;
+            display: block;
+        }
+
+        .about-card .bio-text {
+            padding: 22px 10px 6px;
+            max-width: 46rem;
+        }
+
+        @media (max-width: 850px) {
+            .about-card {
+                border-radius: 22px;
+                padding: 14px 14px 22px;
+            }
+
+            .about-card .about-image {
+                border-radius: 14px;
+            }
+
+            .about-card .bio-text {
+                padding: 18px 6px 4px;
+            }
         }
     </style>
 </head>
@@ -30,17 +64,15 @@
         </nav>
     </header>
     <main class="wrap">
-        <header class="page-intro">
-            <div class="eyebrow">01 / ABOUT</div>
-            <h1>A little about me</h1>
-        </header>
-        <section class="about-grid section">
-            <div><img class="about-image" src="assets/images/KatrinaPortrait.jpg"
-                    alt="Katrina Agate portrait"
-                    onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#454944,#252725)';this.parentElement.style.aspectRatio='3/4';this.parentElement.style.display='grid';this.parentElement.style.placeItems='center';this.parentElement.innerHTML='<span class=smallprint>ABOUT PHOTO</span>'">
-            </div>
-            <div class="bio-text">
-                <div class="eyebrow">BIOGRAPHY</div>
+        <section class="section about-feature">
+            <article class="about-card" data-reveal>
+                <img class="about-image" src="assets/images/KatrinaPortrait.jpg"
+                    alt="Katrina Agate portrait">
+                <div class="bio-text">
+                <div class="heading-with-mark">
+                    <img class="word-mark word-mark-sm" src="assets/images/MinimalistCellist2-line.png" alt="" aria-hidden="true">
+                    <div class="eyebrow">01 / ABOUT</div>
+                </div>
                 <p class="intro-copy">
                     Katrina Agate began studying the cello at the age of nine and has since worked with
                     distinguished teachers including Clive Greensmith, Jacob Braun, and Jennifer Kloetzel. She has
@@ -71,13 +103,14 @@
                     Angeles. In her free time, Katrina enjoys reading, tinkering with engineering projects, and baking sweet
                     treats.
                 </p>
-            </div>
+                </div>
+            </article>
         </section>
     </main>
     <footer class="footer">
         <div class="wrap"><span>© 2026 Katrina Agate</span><span>ABOUT</span></div>
     </footer>
-    <script src="script.js"></script>
+    <script src="script.js?v=21"></script>
 </body>
 
 </html>

@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Past Performances | Katrina Agate</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=29">
 
     <!-- Gallery styling contained entirely within this page -->
     <style>
@@ -56,10 +56,18 @@
         }
 
         /* Stack the caption under the picture, matching the video cards. */
-        .performance-card {
+        .performance-card,
+        .performance-card:nth-child(3n+1),
+        .performance-card:nth-child(3n+2) {
             min-height: 0;
             display: flex;
             flex-direction: column;
+            background: var(--bluewash);
+            border: 1px solid rgba(91, 126, 138, 0.16);
+            border-radius: 28px;
+            padding: clamp(16px, 2.2vw, 26px) clamp(16px, 2.2vw, 26px) clamp(18px, 2.4vw, 28px);
+            box-shadow: 0 16px 40px rgba(37, 41, 35, 0.05);
+            overflow: hidden;
         }
 
         .performance-card .performance-gallery {
@@ -69,12 +77,20 @@
             width: 100%;
             height: auto;
             aspect-ratio: 16 / 9;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .performance-gallery .gallery-slide img,
+        .performance-gallery .gallery-slide video {
+            border-radius: inherit;
         }
 
         .performance-card .card-overlay {
             position: relative;
             inset: auto;
             background: transparent;
+            padding: 22px 10px 6px;
         }
 
         .performance-card .card-overlay .date,
@@ -176,12 +192,29 @@
         }
 
         .archive-hero .eyebrow {
-            color: #5c675c;
+            color: var(--tech);
         }
 
         .archive-hero .intro-copy {
             max-width: 21rem;
             color: #252923;
+        }
+
+        @media (max-width: 850px) {
+            .performance-card,
+            .performance-card:nth-child(3n+1),
+            .performance-card:nth-child(3n+2) {
+                border-radius: 22px;
+                padding: 14px 14px 20px;
+            }
+
+            .performance-card .performance-gallery {
+                border-radius: 14px;
+            }
+
+            .performance-card .card-overlay {
+                padding: 18px 6px 4px;
+            }
         }
 
         @media (max-width: 720px) {
@@ -223,7 +256,7 @@
             alt="Katrina Agate performing on stage with cello">
         <div class="archive-hero-shade" aria-hidden="true"></div>
         <div class="wrap archive-hero-copy">
-            <div class="eyebrow">03 / PERFORMANCE ARCHIVE</div>
+            <div class="eyebrow eyebrow-mark"><img class="motif motif-cello" src="assets/images/motif-cello.svg" alt="" aria-hidden="true">03 / PERFORMANCE ARCHIVE</div>
             <p class="intro-copy">
                 Given my love of scrapbooking, it comes as no surprise I would find a way to include a digital scrapbook
                 on my website.
@@ -239,8 +272,8 @@
 
     <main class="wrap">
         <section class="section">
-            <div class="section-heading">
-                <h2>Selected moments</h2>
+            <div class="section-heading" data-reveal>
+                <h2 class="heading-with-mark"><img class="word-mark" src="assets/images/MinimalistCellist2-line.png" alt="" aria-hidden="true"><span>Selected moments</span></h2>
                 <span class="eyebrow">IMAGE / VIDEO JOURNAL</span>
             </div>
 
@@ -248,7 +281,7 @@
             <div class="performance-grid">
 
                 <!-- Performance 1 -->
-                <article class="performance-card">
+                <article class="performance-card" data-reveal>
                     <div class="card-image performance-gallery">
 
                         <div class="gallery-slide active">
@@ -296,7 +329,7 @@
                     </div>
                 </article>
 
-                <article class="performance-card">
+                <article class="performance-card" data-reveal>
                     <div class="card-image performance-gallery">
 
                         <div class="gallery-slide active">
@@ -322,13 +355,13 @@
 
                     <div class="card-overlay">
                         <span class="date">APRIL · 2026</span>
-                        <h3>Concert / We are too tired, like two sinking suns</h3>
+                        <h3>Concert - We are too tired, like two sinking suns</h3>
                         <p>Santa Barbara</p>
                         <p class="card-note">Over the course of several months, I worked with composer Yvonne Yuan on
                             her multimedia work, "We are too tired, like two sinking suns.", for two cellos and live
                             electronics.
                             The work featured experimental cello techniques (using plastic knives as bows, wrapping
-                            band-aids around the bow for percussive effects, etc.!) Each sound, prop, and gestures were
+                            band-aids around the bow for percussive effects, etc.!) Every sound, prop, and gesture were
                             metaphors for the feeling of burning out.
                             It was inspiring to work with a composer with such a clear vision and who meticulously
                             crafted the score to a story.
@@ -336,7 +369,7 @@
                     </div>
                 </article>
 
-                <article class="performance-card">
+                <article class="performance-card" data-reveal>
                     <div class="card-image performance-gallery">
 
                         <div class="gallery-slide active">
@@ -376,7 +409,7 @@
                 </article>
 
                 <!-- Performance 4 -->
-                <article class="performance-card">
+                <article class="performance-card" data-reveal>
                     <div class="card-image performance-gallery">
 
                         <div class="gallery-slide active">
@@ -437,7 +470,7 @@
                     </div>
                 </article>
 
-                <article class="performance-card">
+                <article class="performance-card" data-reveal>
                     <div class="card-image performance-gallery">
 
                         <div class="gallery-slide active">
@@ -474,6 +507,37 @@
                     </div>
                 </article>
 
+                <article class="performance-card" data-reveal>
+                    <div class="card-image performance-gallery">
+
+                        <div class="gallery-slide">
+                            <img src="assets/images/2020/IMG_5152.jpg" alt="Concert photo 2">
+                        </div>
+
+                        <div class="gallery-slide">
+                            <img src="assets/images/2020/IMG_5117.JPG" alt="Concert photo 2">
+                        </div>
+
+                        <div class="gallery-slide">
+                            <img src="assets/images/2020/IMG_5115.JPG" alt="Concert photo 2">
+                        </div>
+
+                        <button class="gallery-arrow prev" aria-label="Previous photo">&#8592;</button>
+                        <button class="gallery-arrow next" aria-label="Next photo">&#8594;</button>
+                        <div class="gallery-counter">1 / 2</div>
+                    </div>
+
+                    <div class="card-overlay">
+                        <span class="date">JANUARY · 2020</span>
+                        <h3>Concerts with Coldplay - iHeartRadio ALTer EGO Show | Celebrate Life Album Release Concert</h3>
+                        <p>The Forum | The Hollywood Palladium</p>
+                        <p class="card-note">I was incredibly fortunate to be one of the handful of stringed instruments supporting Coldplay's performances at the iHeartRadio ALTer EGO Show at The Forum,
+                            an additional show at the The Hollywood Palladium, and on their acoustic EP, "Coldplay: Reimagined", available on Apple Music. 
+                            Performing songs I grew up listening to with the band themselves was a surreal and incredible experience.
+                         </p>
+                    </div>
+                </article>
+
                 
 
             </div>
@@ -483,10 +547,12 @@
     <footer class="footer">
         <div class="wrap">
             <span>© 2026 Katrina Agate</span>
+            <img class="motif motif-cello" src="assets/images/motif-cello.svg" alt="" aria-hidden="true">
             <span>PAST PERFORMANCES</span>
         </div>
     </footer>
 
+    <script src="script.js?v=21"></script>
     <!-- Gallery functionality contained entirely within this page -->
     <script>
         document.querySelectorAll(".performance-gallery").forEach(gallery => {
