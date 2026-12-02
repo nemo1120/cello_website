@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Past Performances | Katrina Agate</title>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="stylesheet" href="style.css?v=29">
 
     <!-- Gallery styling contained entirely within this page -->
@@ -31,16 +32,24 @@
         }
 
         .performance-gallery .gallery-slide img,
-        .performance-gallery .gallery-slide video {
+        .performance-gallery .gallery-slide video,
+        .performance-gallery .gallery-slide iframe {
             display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        .performance-gallery .gallery-slide video {
+        .performance-gallery .gallery-slide video,
+        .performance-gallery .gallery-slide iframe {
             object-fit: contain;
             background: #252725;
+            border: 0;
+        }
+
+        .performance-gallery .gallery-slide iframe {
+            position: absolute;
+            inset: 0;
         }
 
         .performance-gallery .gallery-slide img.frame-candles {
@@ -82,7 +91,8 @@
         }
 
         .performance-gallery .gallery-slide img,
-        .performance-gallery .gallery-slide video {
+        .performance-gallery .gallery-slide video,
+        .performance-gallery .gallery-slide iframe {
             border-radius: inherit;
         }
 
@@ -109,7 +119,8 @@
             line-height: 1.55;
         }
 
-        .performance-card:has(.gallery-slide.active video) .gallery-counter {
+        .performance-card:has(.gallery-slide.active video) .gallery-counter,
+        .performance-card:has(.gallery-slide.active iframe) .gallery-counter {
             top: 12px;
             bottom: auto;
         }
@@ -285,27 +296,35 @@
                     <div class="card-image performance-gallery">
 
                         <div class="gallery-slide active">
-                            <video controls playsinline preload="metadata">
-                                <source src="assets/images/2026/NoelleRecordings/Gliere1.mov" type="video/mp4">
-                            </video>
+                            <iframe src="https://youtu.be/SS0g7W0JVwU"
+                                title="Glière excerpt 1"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen></iframe>
                         </div>
 
-                        <div class="gallery-slide active">
-                            <video controls playsinline preload="metadata">
-                                <source src="assets/images/2026/NoelleRecordings/Gliere2.mov" type="video/mp4">
-                            </video>
+                        <div class="gallery-slide">
+                            <iframe src="https://youtu.be/VTp-Q7byJvc"
+                                title="Glière excerpt 2"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen></iframe>
                         </div>
 
-                        <div class="gallery-slide active">
-                            <video controls playsinline preload="metadata">
-                                <source src="assets/images/2026/NoelleRecordings/Ravel1.mov" type="video/mp4">
-                            </video>
+                        <div class="gallery-slide">
+                            <iframe src="https://youtu.be/INyUDYJQ98c"
+                                title="Ravel excerpt 1"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen></iframe>
                         </div>
 
-                        <div class="gallery-slide active">
-                            <video controls playsinline preload="metadata">
-                                <source src="assets/images/2026/NoelleRecordings/RavelMiddleSectionClip.mov" type="video/mp4">
-                            </video>
+                        <div class="gallery-slide">
+                            <iframe src="https://youtu.be/1-2BnqpohJs"
+                                title="Ravel middle section excerpt"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen></iframe>
                         </div>
 
                         <div class="gallery-slide">
@@ -333,15 +352,19 @@
                     <div class="card-image performance-gallery">
 
                         <div class="gallery-slide active">
-                            <video controls playsinline preload="metadata">
-                                <source src="assets/images/2026/Like_two_sinking_suns_excerpt1.mp4" type="video/mp4">
-                            </video>
+                            <iframe src="https://youtu.be/-Rf_8XtBVzA"
+                                title="We are too tired, like two sinking suns excerpt 1"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen></iframe>
                         </div>
 
-                        <div class="gallery-slide active">
-                            <video controls playsinline preload="metadata">
-                                <source src="assets/images/2026/Like_two_sinking_suns_excerpt2.mp4" type="video/mp4">
-                            </video>
+                        <div class="gallery-slide">
+                            <iframe src="https://youtu.be/aAhysdjqQDc"
+                                title="We are too tired, like two sinking suns excerpt 2"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen></iframe>
                         </div>
 
                         <div class="gallery-slide">
@@ -385,10 +408,12 @@
                             <img src="assets/images/2025/IMG_7621.jpg" alt="Candlelight concert photo">
                         </div>
 
-                        <div class="gallery-slide active">
-                            <video controls playsinline preload="metadata">
-                                <source src="assets/images/2025/LOTR_clip.MP4" type="video/mp4">
-                            </video>
+                        <div class="gallery-slide">
+                            <iframe src="https://youtube.com/shorts/L0-QlJvlEeI"
+                                title="Lord of the Rings excerpt"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen></iframe>
                         </div>
 
                         <button class="gallery-arrow prev" aria-label="Previous photo">&#8592;</button>
@@ -485,10 +510,12 @@
                             <img src="assets/images/2024/DSC00015.JPG" alt="">
                         </div>
 
-                        <div class="gallery-slide active">
-                            <video controls playsinline preload="metadata">
-                                <source src="assets/images/2024/CarnegieClip.mp4" type="video/mp4">
-                            </video>
+                        <div class="gallery-slide">
+                            <iframe src="https://youtube.com/shorts/3b91Ue4XCsQ"
+                                title="Carnegie Hall excerpt"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen></iframe>
                         </div>
 
                         <button class="gallery-arrow prev" aria-label="Previous photo">&#8592;</button>
@@ -564,15 +591,20 @@
             let currentIndex = 0;
 
             function showSlide(index) {
-                gallery.querySelectorAll("video").forEach(video => {
-                    video.pause();
-                });
-
-                slides.forEach(slide => slide.classList.remove("active"));
-
                 currentIndex = (index + slides.length) % slides.length;
 
-                slides[currentIndex].classList.add("active");
+                slides.forEach((slide, i) => {
+                    const isActive = i === currentIndex;
+                    slide.classList.toggle("active", isActive);
+
+                    if (!isActive) {
+                        slide.querySelectorAll("video").forEach(video => video.pause());
+                        slide.querySelectorAll("iframe").forEach(iframe => {
+                            const src = iframe.getAttribute("src");
+                            if (src) iframe.src = src;
+                        });
+                    }
+                });
 
                 if (counter) {
                     counter.textContent = `${currentIndex + 1} / ${slides.length}`;
