@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Media | Katrina Agate</title>
-    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="referrer" content="origin">
     <link rel="stylesheet" href="style.css?v=29">
     <style>
         .page-hero {
@@ -70,7 +70,12 @@
             color: #252923;
         }
 
-        .video-frame:has(iframe)::before {
+        .video-frame {
+            position: relative;
+        }
+
+        .video-frame:has(iframe)::before,
+        .video-frame:has(.yt-facade)::before {
             content: none;
         }
 
@@ -80,6 +85,68 @@
             width: 100%;
             height: 100%;
             border: 0;
+        }
+
+        .yt-facade {
+            position: absolute;
+            inset: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            background: #111;
+        }
+
+        .yt-facade img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .yt-play {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 68px;
+            height: 48px;
+            transform: translate(-50%, -50%);
+            background: #ff0000;
+            border-radius: 12px;
+            pointer-events: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .yt-play::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            margin: -11px 0 0 -7px;
+            border-style: solid;
+            border-width: 11px 0 11px 18px;
+            border-color: transparent transparent transparent #fff;
+        }
+
+        .yt-facade:hover .yt-play,
+        .yt-facade:focus-visible .yt-play {
+            background: #cc0000;
+        }
+
+        .yt-facade.is-playing {
+            cursor: default;
+        }
+
+        .yt-facade iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            max-width: none;
         }
 
         @media (max-width: 720px) {
@@ -130,11 +197,10 @@
         <section class="section video-list">
             <article class="video-feature" data-reveal>
                 <div class="video-frame">
-                    <iframe src="https://www.youtube.com/embed/ZlVZdM5kMp4?rel=0"
-                        title="Cassadó Solo Cello Suite — Mvmt. 1"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allowfullscreen></iframe>
+                    <div class="yt-facade" data-youtube="ZlVZdM5kMp4" data-title="Cassadó Solo Cello Suite — Mvmt. 1" role="button" tabindex="0" aria-label="Play Cassadó Solo Cello Suite — Mvmt. 1">
+                        <img src="https://i.ytimg.com/vi/ZlVZdM5kMp4/hqdefault.jpg" alt="">
+                        <span class="yt-play" aria-hidden="true"></span>
+                    </div>
                 </div>
                 <div class="video-copy">
                     <div class="eyebrow eyebrow-mark"><img class="motif motif-clef" src="assets/images/motif-clef.svg" alt="" aria-hidden="true">SOLO</div>
@@ -147,11 +213,10 @@
             </article>
             <article class="video-feature" data-reveal>
                 <div class="video-frame">
-                    <iframe src="https://www.youtube.com/embed/PGFBOQ4zF1o?rel=0&start=1"
-                        title="We are too tired, like two sinking suns"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allowfullscreen></iframe>
+                    <div class="yt-facade" data-youtube="PGFBOQ4zF1o" data-start="1" data-title="We are too tired, like two sinking suns" role="button" tabindex="0" aria-label="Play We are too tired, like two sinking suns">
+                        <img src="https://i.ytimg.com/vi/PGFBOQ4zF1o/hqdefault.jpg" alt="">
+                        <span class="yt-play" aria-hidden="true"></span>
+                    </div>
                 </div>
                 <div class="video-copy">
                     <div class="eyebrow eyebrow-mark"><img class="motif motif-cello" src="assets/images/motif-cello.svg" alt="" aria-hidden="true">CHAMBER MUSIC</div>
@@ -167,6 +232,35 @@
         <div class="wrap"><span>© 2026 Katrina Agate</span><img class="motif motif-cello" src="assets/images/motif-cello.svg" alt="" aria-hidden="true"><span>MEDIA</span></div>
     </footer>
     <script src="script.js?v=21"></script>
+    <script>
+        function youtubePlay(el) {
+            if (el.classList.contains("is-playing")) return;
+            const id = el.dataset.youtube;
+            const title = el.dataset.title || "YouTube video";
+            const start = el.dataset.start ? "&start=" + el.dataset.start : "";
+            const iframe = document.createElement("iframe");
+            iframe.src = "https://www.youtube.com/embed/" + id + "?rel=0&autoplay=1" + start + "&origin=" + encodeURIComponent(window.location.origin);
+            iframe.title = title;
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            iframe.setAttribute("referrerpolicy", "origin");
+            iframe.allowFullscreen = true;
+            el.classList.add("is-playing");
+            el.removeAttribute("role");
+            el.removeAttribute("tabindex");
+            el.removeAttribute("aria-label");
+            el.replaceChildren(iframe);
+        }
+
+        document.querySelectorAll(".yt-facade").forEach(el => {
+            el.addEventListener("click", () => youtubePlay(el));
+            el.addEventListener("keydown", event => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    youtubePlay(el);
+                }
+            });
+        });
+    </script>
 </body>
 
 </html>

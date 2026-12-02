@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Past Performances | Katrina Agate</title>
-    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="referrer" content="origin">
     <link rel="stylesheet" href="style.css?v=29">
 
     <!-- Gallery styling contained entirely within this page -->
@@ -50,6 +50,69 @@
         .performance-gallery .gallery-slide iframe {
             position: absolute;
             inset: 0;
+            max-width: none;
+        }
+
+        .yt-facade {
+            position: absolute;
+            inset: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            background: #111;
+        }
+
+        .yt-facade img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .yt-play {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 68px;
+            height: 48px;
+            transform: translate(-50%, -50%);
+            background: #ff0000;
+            border-radius: 12px;
+            pointer-events: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .yt-play::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            margin: -11px 0 0 -7px;
+            border-style: solid;
+            border-width: 11px 0 11px 18px;
+            border-color: transparent transparent transparent #fff;
+        }
+
+        .yt-facade:hover .yt-play,
+        .yt-facade:focus-visible .yt-play {
+            background: #cc0000;
+        }
+
+        .yt-facade.is-playing {
+            cursor: default;
+        }
+
+        .yt-facade iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            max-width: none;
         }
 
         .performance-gallery .gallery-slide img.frame-candles {
@@ -124,7 +187,8 @@
         }
 
         .performance-card:has(.gallery-slide.active video) .gallery-counter,
-        .performance-card:has(.gallery-slide.active iframe) .gallery-counter {
+        .performance-card:has(.gallery-slide.active iframe) .gallery-counter,
+        .performance-card:has(.gallery-slide.active .yt-facade) .gallery-counter {
             top: 12px;
             bottom: auto;
         }
@@ -310,35 +374,31 @@
                     <div class="card-image performance-gallery">
 
                         <div class="gallery-slide active">
-                            <iframe src="https://www.youtube.com/embed/SS0g7W0JVwU?rel=0"
-                                title="Glière excerpt 1"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allowfullscreen></iframe>
+                            <div class="yt-facade" data-youtube="SS0g7W0JVwU" data-title="Glière excerpt 1" role="button" tabindex="0" aria-label="Play Glière excerpt 1">
+                                <img src="https://i.ytimg.com/vi/SS0g7W0JVwU/hqdefault.jpg" alt="">
+                                <span class="yt-play" aria-hidden="true"></span>
+                            </div>
                         </div>
 
                         <div class="gallery-slide">
-                            <iframe src="https://www.youtube.com/embed/VTp-Q7byJvc?rel=0"
-                                title="Glière excerpt 2"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allowfullscreen></iframe>
+                            <div class="yt-facade" data-youtube="VTp-Q7byJvc" data-title="Glière excerpt 2" role="button" tabindex="0" aria-label="Play Glière excerpt 2">
+                                <img src="https://i.ytimg.com/vi/VTp-Q7byJvc/hqdefault.jpg" alt="">
+                                <span class="yt-play" aria-hidden="true"></span>
+                            </div>
                         </div>
 
                         <div class="gallery-slide">
-                            <iframe src="https://www.youtube.com/embed/INyUDYJQ98c?rel=0"
-                                title="Ravel excerpt 1"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allowfullscreen></iframe>
+                            <div class="yt-facade" data-youtube="INyUDYJQ98c" data-title="Ravel excerpt 1" role="button" tabindex="0" aria-label="Play Ravel excerpt 1">
+                                <img src="https://i.ytimg.com/vi/INyUDYJQ98c/hqdefault.jpg" alt="">
+                                <span class="yt-play" aria-hidden="true"></span>
+                            </div>
                         </div>
 
                         <div class="gallery-slide">
-                            <iframe src="https://www.youtube.com/embed/1-2BnqpohJs?rel=0"
-                                title="Ravel middle section excerpt"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allowfullscreen></iframe>
+                            <div class="yt-facade" data-youtube="1-2BnqpohJs" data-title="Ravel middle section excerpt" role="button" tabindex="0" aria-label="Play Ravel middle section excerpt">
+                                <img src="https://i.ytimg.com/vi/1-2BnqpohJs/hqdefault.jpg" alt="">
+                                <span class="yt-play" aria-hidden="true"></span>
+                            </div>
                         </div>
 
                         <div class="gallery-slide">
@@ -366,19 +426,17 @@
                     <div class="card-image performance-gallery">
 
                         <div class="gallery-slide active">
-                            <iframe src="https://www.youtube.com/embed/-Rf_8XtBVzA?rel=0"
-                                title="We are too tired, like two sinking suns excerpt 1"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allowfullscreen></iframe>
+                            <div class="yt-facade" data-youtube="-Rf_8XtBVzA" data-title="We are too tired, like two sinking suns excerpt 1" role="button" tabindex="0" aria-label="Play We are too tired, like two sinking suns excerpt 1">
+                                <img src="https://i.ytimg.com/vi/-Rf_8XtBVzA/hqdefault.jpg" alt="">
+                                <span class="yt-play" aria-hidden="true"></span>
+                            </div>
                         </div>
 
                         <div class="gallery-slide">
-                            <iframe src="https://www.youtube.com/embed/aAhysdjqQDc?rel=0"
-                                title="We are too tired, like two sinking suns excerpt 2"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allowfullscreen></iframe>
+                            <div class="yt-facade" data-youtube="aAhysdjqQDc" data-title="We are too tired, like two sinking suns excerpt 2" role="button" tabindex="0" aria-label="Play We are too tired, like two sinking suns excerpt 2">
+                                <img src="https://i.ytimg.com/vi/aAhysdjqQDc/hqdefault.jpg" alt="">
+                                <span class="yt-play" aria-hidden="true"></span>
+                            </div>
                         </div>
 
                         <div class="gallery-slide">
@@ -423,11 +481,10 @@
                         </div>
 
                         <div class="gallery-slide">
-                            <iframe src="https://www.youtube.com/embed/L0-QlJvlEeI?rel=0"
-                                title="Lord of the Rings excerpt"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allowfullscreen></iframe>
+                            <div class="yt-facade" data-youtube="L0-QlJvlEeI" data-title="Lord of the Rings excerpt" role="button" tabindex="0" aria-label="Play Lord of the Rings excerpt">
+                                <img src="https://i.ytimg.com/vi/L0-QlJvlEeI/hqdefault.jpg" alt="">
+                                <span class="yt-play" aria-hidden="true"></span>
+                            </div>
                         </div>
 
                         <button class="gallery-arrow prev" aria-label="Previous photo">&#8592;</button>
@@ -525,11 +582,10 @@
                         </div>
 
                         <div class="gallery-slide">
-                            <iframe src="https://www.youtube.com/embed/3b91Ue4XCsQ?rel=0"
-                                title="Carnegie Hall excerpt"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allowfullscreen></iframe>
+                            <div class="yt-facade" data-youtube="3b91Ue4XCsQ" data-title="Carnegie Hall excerpt" role="button" tabindex="0" aria-label="Play Carnegie Hall excerpt">
+                                <img src="https://i.ytimg.com/vi/3b91Ue4XCsQ/hqdefault.jpg" alt="">
+                                <span class="yt-play" aria-hidden="true"></span>
+                            </div>
                         </div>
 
                         <button class="gallery-arrow prev" aria-label="Previous photo">&#8592;</button>
@@ -596,6 +652,43 @@
     <script src="script.js?v=21"></script>
     <!-- Gallery functionality contained entirely within this page -->
     <script>
+        function youtubePoster(el) {
+            const id = el.dataset.youtube;
+            const title = el.dataset.title || "YouTube video";
+            el.classList.remove("is-playing");
+            el.setAttribute("role", "button");
+            el.tabIndex = 0;
+            el.setAttribute("aria-label", "Play " + title);
+            el.innerHTML = '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt=""><span class="yt-play" aria-hidden="true"></span>';
+        }
+
+        function youtubePlay(el) {
+            if (el.classList.contains("is-playing")) return;
+            const id = el.dataset.youtube;
+            const title = el.dataset.title || "YouTube video";
+            const iframe = document.createElement("iframe");
+            iframe.src = "https://www.youtube.com/embed/" + id + "?rel=0&autoplay=1&origin=" + encodeURIComponent(window.location.origin);
+            iframe.title = title;
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            iframe.setAttribute("referrerpolicy", "origin");
+            iframe.allowFullscreen = true;
+            el.classList.add("is-playing");
+            el.removeAttribute("role");
+            el.removeAttribute("tabindex");
+            el.removeAttribute("aria-label");
+            el.replaceChildren(iframe);
+        }
+
+        document.querySelectorAll(".yt-facade").forEach(el => {
+            el.addEventListener("click", () => youtubePlay(el));
+            el.addEventListener("keydown", event => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    youtubePlay(el);
+                }
+            });
+        });
+
         document.querySelectorAll(".performance-gallery").forEach(gallery => {
             const slides = gallery.querySelectorAll(".gallery-slide");
             const prevButton = gallery.querySelector(".gallery-arrow.prev");
@@ -613,10 +706,7 @@
 
                     if (!isActive) {
                         slide.querySelectorAll("video").forEach(video => video.pause());
-                        slide.querySelectorAll("iframe").forEach(iframe => {
-                            const src = iframe.getAttribute("src");
-                            if (src) iframe.src = src;
-                        });
+                        slide.querySelectorAll(".yt-facade.is-playing").forEach(youtubePoster);
                     }
                 });
 
