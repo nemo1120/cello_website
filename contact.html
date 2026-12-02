@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Contact | Katrina Agate</title>
-    <link rel="stylesheet" href="style.css?v=27">
+    <link rel="stylesheet" href="style.css?v=29">
     <style>
         .page-hero {
             position: relative;
@@ -58,20 +58,112 @@
             font-size: clamp(2.8rem, 5.5vw, 4.8rem);
         }
 
-        .page-hero .intro-copy,
-        .page-hero .contact-links {
-            max-width: 21rem;
+        .page-hero .intro-copy {
+            max-width: 24rem;
             color: #252923;
         }
 
-        .page-hero .contact-links a {
+        .contact-feature {
+            padding-top: clamp(28px, 4vw, 48px);
+            padding-bottom: clamp(48px, 8vw, 96px);
+        }
+
+        .contact-card {
+            max-width: 46rem;
+            background: var(--bluewash);
+            border: 1px solid rgba(91, 126, 138, 0.16);
+            border-radius: 28px;
+            padding: clamp(22px, 3vw, 36px);
+            box-shadow: 0 16px 40px rgba(37, 41, 35, 0.05);
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .contact-form label {
+            display: grid;
+            gap: 8px;
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--curtain);
+        }
+
+        .contact-form .req {
+            margin-left: 0.28em;
+            letter-spacing: 0;
+            font-weight: 600;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            font-family: var(--sans);
+            font-size: 1rem;
+            letter-spacing: 0;
+            text-transform: none;
+            line-height: 1.5;
             color: #252923;
+            background: rgba(243, 240, 232, 0.92);
+            border: 1px solid rgba(91, 126, 138, 0.22);
+            border-radius: 14px;
+            padding: 12px 14px;
+            outline: none;
+        }
+
+        .contact-form textarea {
+            min-height: 10rem;
+            resize: vertical;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--curtain);
+            box-shadow: 0 0 0 3px rgba(91, 126, 138, 0.16);
+        }
+
+        .contact-form .hp {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .contact-form .button-link {
+            justify-self: start;
+            margin-top: 4px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .contact-form .button-link:disabled {
+            opacity: 0.55;
+            cursor: wait;
+        }
+
+        .form-status {
+            min-height: 1.4em;
+            margin: 0;
+            font-size: 0.95rem;
+            color: #555a52;
+        }
+
+        .form-status.is-ok {
+            color: var(--curtain);
+        }
+
+        .form-status.is-error {
+            color: #8a4a3b;
         }
 
         @media (max-width: 720px) {
             .page-hero {
                 align-items: flex-end;
-                min-height: 78vh;
+                min-height: 72vh;
             }
 
             .page-hero-shade {
@@ -80,6 +172,11 @@
 
             .page-hero-copy {
                 padding: 34vh 0 36px;
+            }
+
+            .contact-card {
+                border-radius: 22px;
+                padding: 18px 16px 22px;
             }
         }
     </style>
@@ -108,13 +205,36 @@
                 <h1 class="contact-title">Get in<br>touch.</h1>
             </div>
             <p class="intro-copy">
-                For bookings, collaborations, cello lessons, to say hello, or any questions, please reach out by email.
+                For bookings, collaborations, cello lessons, to say hello, or any questions, send a message below.
             </p>
-            <div class="contact-links">
-                <a href="mailto:klagate@gmail.com">klagate@gmail.com ↗</a>
-            </div>
         </div>
     </header>
+
+    <main class="wrap">
+        <section class="section contact-feature">
+            <form class="contact-card contact-form" id="contact-form" data-reveal
+                action="https://formsubmit.co/klagate@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="New message from katrinaagate.com">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_honey" value="">
+                <div class="hp" aria-hidden="true">
+                    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+                </div>
+                <label><span>Name<span class="req" aria-hidden="true">*</span></span>
+                    <input type="text" name="name" autocomplete="name" required maxlength="120">
+                </label>
+                <label><span>Your email<span class="req" aria-hidden="true">*</span></span>
+                    <input type="email" name="email" autocomplete="email" required maxlength="200">
+                </label>
+                <label><span>Message<span class="req" aria-hidden="true">*</span></span>
+                    <textarea name="message" required maxlength="4000" rows="7"></textarea>
+                </label>
+                <button class="button-link" type="submit">Send message <span>↗</span></button>
+                <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
 
     <footer class="footer">
         <div class="wrap">
@@ -124,7 +244,52 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=21"></script>
+    <script>
+        (function () {
+            const form = document.getElementById("contact-form");
+            if (!form) return;
+
+            const button = form.querySelector('button[type="submit"]');
+            const status = form.querySelector(".form-status");
+            const endpoint = "https://formsubmit.co/ajax/klagate@gmail.com";
+
+            const setStatus = (message, kind) => {
+                status.textContent = message;
+                status.classList.remove("is-ok", "is-error");
+                if (kind) status.classList.add(kind);
+            };
+
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                if (form.querySelector('[name="_gotcha"]').value) return;
+
+                setStatus("Sending…");
+                button.disabled = true;
+
+                try {
+                    const body = new FormData(form);
+                    const response = await fetch(endpoint, {
+                        method: "POST",
+                        headers: { Accept: "application/json" },
+                        body
+                    });
+                    const result = await response.json().catch(() => ({}));
+
+                    if (response.ok && result.success !== "false" && result.success !== false) {
+                        form.reset();
+                        setStatus("Thanks — your message is on its way.", "is-ok");
+                    } else {
+                        throw new Error(result.message || "Unable to send");
+                    }
+                } catch (error) {
+                    setStatus("Something went wrong. Please try again in a moment.", "is-error");
+                } finally {
+                    button.disabled = false;
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>
