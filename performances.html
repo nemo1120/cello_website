@@ -79,6 +79,10 @@
             overflow: hidden;
         }
 
+        .performance-card.is-wide {
+            grid-column: span 7;
+        }
+
         .performance-card .performance-gallery {
             position: relative;
             inset: auto;
@@ -219,6 +223,10 @@
                 padding: 14px 14px 20px;
             }
 
+            .performance-card.is-wide {
+                grid-column: span 6;
+            }
+
             .performance-card .performance-gallery {
                 border-radius: 14px;
             }
@@ -244,6 +252,12 @@
 
             .archive-hero-copy {
                 padding: 46vh 0 36px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .performance-card.is-wide {
+                grid-column: span 12;
             }
         }
     </style>
@@ -296,7 +310,7 @@
                     <div class="card-image performance-gallery">
 
                         <div class="gallery-slide active">
-                            <iframe src="https://youtu.be/SS0g7W0JVwU"
+                            <iframe src="https://www.youtube.com/embed/SS0g7W0JVwU?rel=0"
                                 title="Glière excerpt 1"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 referrerpolicy="strict-origin-when-cross-origin"
@@ -304,7 +318,7 @@
                         </div>
 
                         <div class="gallery-slide">
-                            <iframe src="https://youtu.be/VTp-Q7byJvc"
+                            <iframe src="https://www.youtube.com/embed/VTp-Q7byJvc?rel=0"
                                 title="Glière excerpt 2"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 referrerpolicy="strict-origin-when-cross-origin"
@@ -312,7 +326,7 @@
                         </div>
 
                         <div class="gallery-slide">
-                            <iframe src="https://youtu.be/INyUDYJQ98c"
+                            <iframe src="https://www.youtube.com/embed/INyUDYJQ98c?rel=0"
                                 title="Ravel excerpt 1"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 referrerpolicy="strict-origin-when-cross-origin"
@@ -320,7 +334,7 @@
                         </div>
 
                         <div class="gallery-slide">
-                            <iframe src="https://youtu.be/1-2BnqpohJs"
+                            <iframe src="https://www.youtube.com/embed/1-2BnqpohJs?rel=0"
                                 title="Ravel middle section excerpt"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 referrerpolicy="strict-origin-when-cross-origin"
@@ -352,7 +366,7 @@
                     <div class="card-image performance-gallery">
 
                         <div class="gallery-slide active">
-                            <iframe src="https://youtu.be/-Rf_8XtBVzA"
+                            <iframe src="https://www.youtube.com/embed/-Rf_8XtBVzA?rel=0"
                                 title="We are too tired, like two sinking suns excerpt 1"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 referrerpolicy="strict-origin-when-cross-origin"
@@ -360,7 +374,7 @@
                         </div>
 
                         <div class="gallery-slide">
-                            <iframe src="https://youtu.be/aAhysdjqQDc"
+                            <iframe src="https://www.youtube.com/embed/aAhysdjqQDc?rel=0"
                                 title="We are too tired, like two sinking suns excerpt 2"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 referrerpolicy="strict-origin-when-cross-origin"
@@ -409,7 +423,7 @@
                         </div>
 
                         <div class="gallery-slide">
-                            <iframe src="https://youtube.com/shorts/L0-QlJvlEeI"
+                            <iframe src="https://www.youtube.com/embed/L0-QlJvlEeI?rel=0"
                                 title="Lord of the Rings excerpt"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 referrerpolicy="strict-origin-when-cross-origin"
@@ -511,7 +525,7 @@
                         </div>
 
                         <div class="gallery-slide">
-                            <iframe src="https://youtube.com/shorts/3b91Ue4XCsQ"
+                            <iframe src="https://www.youtube.com/embed/3b91Ue4XCsQ?rel=0"
                                 title="Carnegie Hall excerpt"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 referrerpolicy="strict-origin-when-cross-origin"
@@ -534,7 +548,7 @@
                     </div>
                 </article>
 
-                <article class="performance-card" data-reveal>
+                <article class="performance-card is-wide" data-reveal>
                     <div class="card-image performance-gallery">
 
                         <div class="gallery-slide">
