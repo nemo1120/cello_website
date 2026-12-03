@@ -105,12 +105,211 @@
             }
         }
 
+        .home-about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.7fr);
+            gap: clamp(28px, 5vw, 72px);
+            align-items: center;
+        }
+
+        .home-credits {
+            font-size: 0.95rem;
+            color: var(--curtain);
+        }
+
+        .home-portrait {
+            background: var(--bluewash);
+            border: 1px solid rgba(91, 126, 138, 0.16);
+            border-radius: 28px;
+            padding: 14px;
+            box-shadow: 0 16px 40px rgba(37, 41, 35, 0.05);
+        }
+
+        .home-portrait img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: center 18%;
+            border-radius: 18px;
+        }
+
+        .home-media {
+            padding-top: clamp(55px, 8vw, 110px);
+        }
+
+        .home-preview-grid,
+        .home-stills {
+            display: grid;
+            gap: 16px;
+        }
+
+        .home-preview-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .home-preview {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: var(--bluewash);
+            border: 1px solid rgba(91, 126, 138, 0.16);
+            border-radius: 28px;
+            padding: 14px 14px 20px;
+            box-shadow: 0 16px 40px rgba(37, 41, 35, 0.05);
+            transition: transform 0.25s ease;
+        }
+
+        .home-preview:hover {
+            transform: translateY(-3px);
+            color: inherit;
+        }
+
+        .home-preview-frame {
+            display: block;
+            overflow: hidden;
+            border-radius: 16px;
+            aspect-ratio: 16 / 9;
+            background: #252725;
+        }
+
+        .home-preview img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .home-preview img.thumb-portrait {
+            transform: scale(2.4);
+            transform-origin: center 38%;
+        }
+
+        .home-preview h3 {
+            margin: 0;
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(1.25rem, 2vw, 1.7rem);
+            letter-spacing: -0.03em;
+            line-height: 1.25;
+            color: var(--curtain);
+        }
+
+        .home-preview:hover h3 {
+            color: var(--curtain);
+        }
+
+        .home-stills {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .home-still {
+            position: relative;
+            display: block;
+            overflow: hidden;
+            aspect-ratio: 3 / 4;
+            border-radius: 22px;
+            background: #252725;
+        }
+
+        .home-still img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 38%;
+        }
+
+        .home-still img.still-stage {
+            object-position: center 42%;
+        }
+
+        .home-still-copy {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 72px 18px 18px;
+            background: linear-gradient(0deg, rgba(25, 30, 25, 0.84), rgba(25, 30, 25, 0));
+            color: #f3f0e8;
+        }
+
+        .home-still small {
+            display: block;
+            margin-bottom: 6px;
+            font-family: var(--sans);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #d7ded0;
+        }
+
+        .home-still strong {
+            display: block;
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+        }
+
+        .home-still:hover,
+        .home-still:hover strong {
+            color: #f3f0e8;
+        }
+
+        .home-still:hover small {
+            color: #d7ded0;
+        }
+
+        .js-reveal [data-reveal] .home-portrait,
+        .js-reveal [data-reveal] .home-preview,
+        .js-reveal [data-reveal] .home-still {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        [data-reveal].is-in .home-portrait,
+        [data-reveal].is-in .home-preview,
+        [data-reveal].is-in .home-still {
+            animation: home-rise 0.7s cubic-bezier(.2, .7, .2, 1) forwards 0.2s;
+        }
+
+        [data-reveal].is-in .home-preview:nth-child(2),
+        [data-reveal].is-in .home-still:nth-child(2) {
+            animation-delay: 0.28s;
+        }
+
+        [data-reveal].is-in .home-still:nth-child(3) {
+            animation-delay: 0.36s;
+        }
+
+        @media (max-width: 850px) {
+            .home-about-grid,
+            .home-preview-grid,
+            .home-stills {
+                grid-template-columns: 1fr;
+            }
+
+            .home-portrait {
+                max-width: 420px;
+                margin-inline: auto;
+            }
+
+            .home-still {
+                aspect-ratio: 3 / 2;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             [data-reveal] .word-mark,
             [data-reveal] .reveal-words span,
             [data-reveal] .section-heading .eyebrow,
             [data-reveal] .bio-text p,
-            [data-reveal] .home-actions {
+            [data-reveal] .home-actions,
+            [data-reveal] .home-portrait,
+            [data-reveal] .home-preview,
+            [data-reveal] .home-still {
                 opacity: 1;
                 transform: none;
                 animation: none;
@@ -149,13 +348,20 @@
                     <span class="reveal-words"><span>A</span> <span>little</span> <span>about</span> <span>me</span></span>
                 </h2><span class="eyebrow">01 / ABOUT</span>
             </div>
-            <div class="bio-text">
-                <p>I'm a professional cellist and full-time engineer in Santa Barbara. My musical work spans solo
-                    performance, chamber music, and orchestral work, across genres ranging from classical to pop.
-                    This site offers a glimpse into the projects and performances I've been part of.</p>
-                <div class="home-actions">
-                    <a class="button-link" href="about.html">Read my bio <span>↗</span></a>
+            <div class="home-about-grid">
+                <div class="bio-text">
+                    <p>I'm a professional cellist and full-time engineer in Santa Barbara. My musical work spans solo
+                        performance, chamber music, and orchestral work, across genres ranging from classical to pop.
+                        This site offers a glimpse into the projects and performances I've been part of.</p>
+                    <p class="home-credits">Recent highlights include Carnegie Hall, performances with Coldplay, and new
+                        music with BROILER.</p>
+                    <div class="home-actions">
+                        <a class="button-link" href="about.html">Read my bio <span>↗</span></a>
+                    </div>
                 </div>
+                <figure class="home-portrait">
+                    <img src="assets/images/KatrinaPortrait.jpg" alt="Katrina Agate smiling with her cello on stage">
+                </figure>
             </div>
         </section>
         <section class="home-media section wrap" data-reveal>
@@ -165,13 +371,49 @@
                     <span class="reveal-words"><span>Media</span></span>
                 </h2><span class="eyebrow">02 / MEDIA</span>
             </div>
-            <div class="bio-text">
-                <p>Selected performances, recordings, and collaborations are available to view in the Media and Past
-                    Performances sections.</p>
-                <div class="home-actions">
-                    <a class="button-link" href="media.html">See Media <span>↗</span></a>
-                    <a class="button-link" href="performances.html">See Past Performances <span>↗</span></a>
-                </div>
+            <div class="home-preview-grid">
+                <a class="home-preview" href="media.html">
+                    <span class="home-preview-frame">
+                        <img class="thumb-portrait" src="https://i.ytimg.com/vi/ZlVZdM5kMp4/hqdefault.jpg" alt="">
+                    </span>
+                    <div class="eyebrow">Solo</div>
+                    <h3>Cassadó Solo Cello Suite — Mvmt. 1</h3>
+                </a>
+                <a class="home-preview" href="media.html">
+                    <span class="home-preview-frame">
+                        <img src="https://i.ytimg.com/vi/PGFBOQ4zF1o/hqdefault.jpg" alt="">
+                    </span>
+                    <div class="eyebrow">Chamber music</div>
+                    <h3>We are too tired, like two sinking suns</h3>
+                </a>
+            </div>
+            <div class="home-actions">
+                <a class="button-link" href="media.html">See Media <span>↗</span></a>
+            </div>
+        </section>
+        <section class="home-archive section wrap" data-reveal>
+            <div class="section-heading">
+                <h2>
+                    <img class="word-mark" src="assets/images/MinimalistCellist-line.png" alt="" aria-hidden="true">
+                    <span class="reveal-words"><span>On</span> <span>stage</span></span>
+                </h2><span class="eyebrow">03 / PERFORMANCES</span>
+            </div>
+            <div class="home-stills">
+                <a class="home-still" href="performances.html">
+                    <img src="assets/images/2024/IMG_6438.JPG" alt="Katrina Agate performing a recital with piano">
+                    <span class="home-still-copy"><small>October 2024</small><strong>Carnegie Hall</strong></span>
+                </a>
+                <a class="home-still" href="performances.html">
+                    <img src="assets/images/2025/CandlelightPhoto1.JPG" alt="Katrina Agate playing cello surrounded by candles">
+                    <span class="home-still-copy"><small>2024 – 2026</small><strong>Candlelight Concerts</strong></span>
+                </a>
+                <a class="home-still" href="performances.html">
+                    <img class="still-stage" src="assets/images/2020/IMG_5152.jpg" alt="Katrina Agate on screen during a Coldplay concert">
+                    <span class="home-still-copy"><small>January 2020</small><strong>With Coldplay</strong></span>
+                </a>
+            </div>
+            <div class="home-actions">
+                <a class="button-link" href="performances.html">See Past Performances <span>↗</span></a>
             </div>
         </section>
     </main>
