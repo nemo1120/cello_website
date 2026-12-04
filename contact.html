@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Contact | Katrina Agate</title>
-    <link rel="stylesheet" href="style.css?v=29">
+    <link rel="stylesheet" href="style.css?v=30">
     <style>
         .page-hero {
             position: relative;
@@ -162,16 +162,27 @@
 
         @media (max-width: 720px) {
             .page-hero {
-                align-items: flex-end;
-                min-height: 72vh;
+                display: block;
+                min-height: 0;
+                background: transparent;
+            }
+
+            .page-hero-photo {
+                position: relative;
+                inset: auto;
+                width: 100%;
+                height: auto;
+                max-width: 100%;
+                object-fit: contain;
+                object-position: center;
             }
 
             .page-hero-shade {
-                background: linear-gradient(180deg, rgba(243, 240, 232, 0) 0%, rgba(243, 240, 232, 0.12) 28%, rgba(243, 240, 232, 0.9) 50%, rgba(243, 240, 232, 0.96) 100%);
+                display: none;
             }
 
             .page-hero-copy {
-                padding: 34vh 0 36px;
+                padding: 28px 0 8px;
             }
 
             .contact-card {

@@ -279,6 +279,27 @@ img.motif {
 .js-reveal .performance-card[data-reveal].is-in:nth-child(5) { animation-delay: 0.06s; }
 .js-reveal .performance-card[data-reveal].is-in:nth-child(6) { animation-delay: 0.14s; }
 
+.section {
+    padding: clamp(36px, 4.5vw, 60px) 0;
+}
+
+@media (max-width: 720px) {
+    .nav {
+        flex-wrap: wrap;
+        align-items: center;
+        row-gap: 8px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        overflow: visible;
+        width: auto;
+        max-width: 100%;
+        gap: 8px 14px;
+        padding-bottom: 0;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .js-reveal .about-card[data-reveal],
     .js-reveal .video-feature[data-reveal],

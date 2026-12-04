@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Katrina Agate | Cellist</title>
-    <link rel="stylesheet" href="style.css?v=27">
+    <link rel="stylesheet" href="style.css?v=30">
     <style>
         .home-hero-image {
             object-position: center 22%;
@@ -127,14 +127,16 @@
 
         .home-portrait img {
             width: 100%;
-            aspect-ratio: 4 / 5;
-            object-fit: cover;
-            object-position: center 18%;
+            height: auto;
+            object-fit: contain;
             border-radius: 18px;
         }
 
-        .home-media {
-            padding-top: clamp(55px, 8vw, 110px);
+        .home-about.section,
+        .home-media.section,
+        .home-archive.section {
+            padding-top: clamp(32px, 4vw, 52px);
+            padding-bottom: clamp(28px, 3.5vw, 44px);
         }
 
         .home-preview-grid,
@@ -200,28 +202,22 @@
 
         .home-stills {
             grid-template-columns: repeat(3, 1fr);
+            align-items: start;
         }
 
         .home-still {
             position: relative;
             display: block;
             overflow: hidden;
-            aspect-ratio: 3 / 4;
             border-radius: 22px;
             background: #252725;
         }
 
         .home-still img {
-            position: absolute;
-            inset: 0;
+            display: block;
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 38%;
-        }
-
-        .home-still img.still-stage {
-            object-position: center 42%;
+            height: auto;
+            object-fit: contain;
         }
 
         .home-still-copy {
@@ -295,9 +291,20 @@
                 max-width: 420px;
                 margin-inline: auto;
             }
+        }
 
-            .home-still {
-                aspect-ratio: 3 / 2;
+        @media (max-width: 720px) {
+            .home-hero {
+                height: auto;
+                min-height: 0;
+            }
+
+            .home-hero-image {
+                position: relative;
+                inset: auto;
+                width: 100%;
+                height: auto;
+                object-fit: contain;
             }
         }
 
