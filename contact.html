@@ -13,7 +13,10 @@
             isolation: isolate;
             display: flex;
             align-items: center;
-            min-height: 520px;
+            width: min(100%, 1200px);
+            aspect-ratio: 16 / 9;
+            min-height: 0;
+            margin-inline: auto;
             overflow: hidden;
             background: #1c1a17;
         }
@@ -163,7 +166,10 @@
         @media (max-width: 720px) {
             .page-hero {
                 display: block;
+                width: 100%;
+                aspect-ratio: auto;
                 min-height: 0;
+                margin-inline: 0;
                 background: transparent;
             }
 

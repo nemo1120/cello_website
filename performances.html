@@ -245,7 +245,10 @@
             isolation: isolate;
             display: flex;
             align-items: center;
-            min-height: 520px;
+            width: min(100%, 1200px);
+            height: auto;
+            min-height: 0;
+            margin-inline: auto;
             overflow: hidden;
             background: #1c1a17;
         }
@@ -253,14 +256,12 @@
         .archive-hero-photo {
             position: absolute;
             inset: 0;
-            left: 12%;
-            right: auto;
             z-index: 0;
-            width: 116%;
+            width: 100%;
             height: 100%;
             max-width: none;
             object-fit: cover;
-            object-position: left 42%;
+            object-position: center 42%;
         }
 
         .archive-hero-shade {
@@ -309,7 +310,10 @@
         @media (max-width: 720px) {
             .archive-hero {
                 display: block;
+                width: 100%;
+                aspect-ratio: auto;
                 min-height: 0;
+                margin-inline: 0;
                 background: transparent;
             }
 

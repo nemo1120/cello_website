@@ -11,6 +11,20 @@
             object-position: center 22%;
         }
 
+        @media (min-width: 721px) {
+            .home-hero {
+                width: min(100%, 960px);
+                height: auto;
+                min-height: 0;
+                aspect-ratio: 4 / 3;
+                margin-inline: auto;
+            }
+
+            .hero-name h1 {
+                font-size: clamp(3.4rem, 6.4vw, 6.2rem);
+            }
+        }
+
         .home-actions {
             display: flex;
             flex-wrap: wrap;
@@ -202,22 +216,29 @@
 
         .home-stills {
             grid-template-columns: repeat(3, 1fr);
-            align-items: start;
+            align-items: stretch;
         }
 
         .home-still {
             position: relative;
             display: block;
             overflow: hidden;
+            aspect-ratio: 2 / 3;
             border-radius: 22px;
             background: #252725;
         }
 
         .home-still img {
-            display: block;
+            position: absolute;
+            inset: 0;
             width: 100%;
-            height: auto;
-            object-fit: contain;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        .home-still img.still-stage {
+            object-position: center 40%;
         }
 
         .home-still-copy {
