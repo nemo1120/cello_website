@@ -299,26 +299,25 @@
         }
 
         .js-reveal [data-reveal] .home-portrait,
-        .js-reveal [data-reveal] .home-preview,
-        .js-reveal [data-reveal] .home-still {
+        .js-reveal [data-reveal] .home-preview {
             opacity: 0;
             transform: translateY(16px);
         }
 
         .js-reveal [data-reveal].is-in .home-portrait,
-        .js-reveal [data-reveal].is-in .home-preview,
-        .js-reveal [data-reveal].is-in .home-still {
+        .js-reveal [data-reveal].is-in .home-preview {
             opacity: 1;
             animation: home-rise 0.7s cubic-bezier(.2, .7, .2, 1) forwards 0.2s;
         }
 
-        [data-reveal].is-in .home-preview:nth-child(2),
-        [data-reveal].is-in .home-still:nth-child(2) {
-            animation-delay: 0.28s;
+        .home-still {
+            opacity: 1;
+            transform: none;
+            animation: none;
         }
 
-        [data-reveal].is-in .home-still:nth-child(3) {
-            animation-delay: 0.36s;
+        [data-reveal].is-in .home-preview:nth-child(2) {
+            animation-delay: 0.28s;
         }
 
         @media (max-width: 850px) {
