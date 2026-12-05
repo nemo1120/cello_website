@@ -300,6 +300,35 @@ img.motif {
     }
 }
 
+html {
+    overflow-x: clip;
+}
+
+.home-hero,
+.page-hero,
+.archive-hero {
+    overflow: visible;
+}
+
+.home-hero-image,
+.page-hero-photo,
+.archive-hero-photo,
+.hero-shade,
+.page-hero-shade,
+.archive-hero-shade {
+    border-radius: 28px;
+}
+
+.home-hero-image,
+.page-hero-photo,
+.archive-hero-photo {
+    box-shadow:
+        -36px 0 42px rgba(0, 0, 0, 0.55),
+        0 30px 40px rgba(0, 0, 0, 0.42),
+        24px 0 34px rgba(0, 0, 0, 0.22),
+        0 -18px 30px rgba(0, 0, 0, 0.24);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .js-reveal .about-card[data-reveal],
     .js-reveal .video-feature[data-reveal],

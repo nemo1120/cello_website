@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Contact | Katrina Agate</title>
-    <link rel="stylesheet" href="style.css?v=30">
+    <link rel="stylesheet" href="style.css?v=32">
     <style>
         .page-hero {
             position: relative;
@@ -17,14 +17,15 @@
             aspect-ratio: 16 / 9;
             min-height: 0;
             margin-inline: auto;
-            overflow: hidden;
+            overflow: visible;
+            border-radius: 28px;
             background: #1c1a17;
         }
 
         .page-hero-photo {
             position: absolute;
             inset: 0;
-            z-index: 0;
+            z-index: 1;
             width: 100%;
             height: 100%;
             max-width: none;
@@ -35,18 +36,28 @@
         .page-hero-shade {
             position: absolute;
             inset: 0;
-            z-index: 1;
-            background: linear-gradient(90deg, rgba(243, 240, 232, 0.94) 0%, rgba(243, 240, 232, 0.9) 26%, rgba(243, 240, 232, 0.42) 46%, rgba(243, 240, 232, 0.08) 68%, rgba(243, 240, 232, 0) 100%);
+            z-index: 2;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.74) 0%, rgba(0, 0, 0, 0.58) 28%, rgba(0, 0, 0, 0.24) 50%, rgba(0, 0, 0, 0) 72%);
+        }
+
+        .page-hero .eyebrow,
+        .page-hero .contact-title,
+        .page-hero .intro-copy {
+            color: #f4f1ea;
+        }
+
+        .page-hero .word-mark {
+            filter: invert(1) brightness(1.25);
         }
 
         .page-hero-copy {
             position: relative;
-            z-index: 2;
+            z-index: 3;
             padding: clamp(64px, 9vw, 120px) 0;
         }
 
         .page-hero .eyebrow {
-            color: var(--tech);
+            color: #f4f1ea;
         }
 
         .page-hero .contact-title {
@@ -55,7 +66,7 @@
             letter-spacing: -0.055em;
             line-height: 1.02;
             text-transform: none;
-            color: var(--curtain);
+            color: #f4f1ea;
             max-width: 9ch;
             margin: 12px 0 18px;
             font-size: clamp(2.8rem, 5.5vw, 4.8rem);
@@ -63,7 +74,7 @@
 
         .page-hero .intro-copy {
             max-width: 24rem;
-            color: #252923;
+            color: #f4f1ea;
         }
 
         .contact-feature {
@@ -185,6 +196,19 @@
 
             .page-hero-shade {
                 display: none;
+            }
+
+            .page-hero .eyebrow {
+                color: var(--tech);
+            }
+
+            .page-hero .contact-title,
+            .page-hero .intro-copy {
+                color: #252923;
+            }
+
+            .page-hero .word-mark {
+                filter: none;
             }
 
             .page-hero-copy {

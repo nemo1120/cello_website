@@ -5,10 +5,29 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Katrina Agate | Cellist</title>
-    <link rel="stylesheet" href="style.css?v=30">
+    <link rel="stylesheet" href="style.css?v=32">
     <style>
+        .home-hero {
+            overflow: visible;
+            border-radius: 28px;
+        }
+
         .home-hero-image {
+            z-index: 1;
             object-position: center 22%;
+        }
+
+        .hero-shade {
+            z-index: 2;
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.38) 38%, rgba(0, 0, 0, 0) 68%),
+                linear-gradient(0deg, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0) 52%);
+        }
+
+        .hero-name,
+        .hero-scroll,
+        .hero-index {
+            z-index: 3;
         }
 
         @media (min-width: 721px) {
@@ -286,9 +305,10 @@
             transform: translateY(16px);
         }
 
-        [data-reveal].is-in .home-portrait,
-        [data-reveal].is-in .home-preview,
-        [data-reveal].is-in .home-still {
+        .js-reveal [data-reveal].is-in .home-portrait,
+        .js-reveal [data-reveal].is-in .home-preview,
+        .js-reveal [data-reveal].is-in .home-still {
+            opacity: 1;
             animation: home-rise 0.7s cubic-bezier(.2, .7, .2, 1) forwards 0.2s;
         }
 
@@ -330,6 +350,14 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+            .js-reveal [data-reveal] .word-mark,
+            .js-reveal [data-reveal] .reveal-words span,
+            .js-reveal [data-reveal] .section-heading .eyebrow,
+            .js-reveal [data-reveal] .bio-text p,
+            .js-reveal [data-reveal] .home-actions,
+            .js-reveal [data-reveal] .home-portrait,
+            .js-reveal [data-reveal] .home-preview,
+            .js-reveal [data-reveal] .home-still,
             [data-reveal] .word-mark,
             [data-reveal] .reveal-words span,
             [data-reveal] .section-heading .eyebrow,
