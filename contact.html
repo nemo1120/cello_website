@@ -302,6 +302,17 @@
                 if (kind) status.classList.add(kind);
             };
 
+            const failureMessage = (result) => {
+                const message = (result && result.message) || "";
+                if (/activat/i.test(message)) {
+                    return "FormSubmit still needs a one-time confirmation. Open the inbox for klagate@gmail.com, click the “Activate Form” link, then send this message again.";
+                }
+                if (/web server|HTML file/i.test(message)) {
+                    return "This form only works on the published site. Open katrinaagate.com/contact and try again.";
+                }
+                return message || "Something went wrong. Please try again in a moment.";
+            };
+
             form.addEventListener("submit", async (event) => {
                 event.preventDefault();
                 if (form.querySelector('[name="_gotcha"]').value) return;
@@ -309,20 +320,33 @@
                 setStatus("Sending…");
                 button.disabled = true;
 
+                const data = new FormData(form);
+                const payload = {
+                    name: data.get("name"),
+                    email: data.get("email"),
+                    message: data.get("message"),
+                    _subject: data.get("_subject"),
+                    _template: data.get("_template"),
+                    _captcha: "false",
+                    _replyto: data.get("email")
+                };
+
                 try {
-                    const body = new FormData(form);
                     const response = await fetch(endpoint, {
                         method: "POST",
-                        headers: { Accept: "application/json" },
-                        body
+                        headers: {
+                            Accept: "application/json",
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(payload)
                     });
                     const result = await response.json().catch(() => ({}));
 
-                    if (response.ok && result.success !== "false" && result.success !== false) {
+                    if (response.ok && (result.success === true || result.success === "true")) {
                         form.reset();
                         setStatus("Thanks — your message is on its way.", "is-ok");
                     } else {
-                        throw new Error(result.message || "Unable to send");
+                        setStatus(failureMessage(result), "is-error");
                     }
                 } catch (error) {
                     setStatus("Something went wrong. Please try again in a moment.", "is-error");
