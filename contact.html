@@ -175,6 +175,19 @@
             color: #8a4a3b;
         }
 
+        .form-fallback {
+            justify-self: start;
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            color: var(--curtain);
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
+        }
+
+        .form-fallback[hidden] {
+            display: none;
+        }
+
         @media (max-width: 720px) {
             .page-hero {
                 display: block;
@@ -274,6 +287,7 @@
                 </label>
                 <button class="button-link" type="submit">Send message <span>↗</span></button>
                 <p class="form-status" role="status" aria-live="polite"></p>
+                <a class="form-fallback" hidden href="mailto:klagate@gmail.com">Email this message instead</a>
             </form>
         </section>
     </main>
@@ -294,6 +308,7 @@
 
             const button = form.querySelector('button[type="submit"]');
             const status = form.querySelector(".form-status");
+            const fallback = form.querySelector(".form-fallback");
             const endpoint = "https://formsubmit.co/ajax/klagate@gmail.com";
 
             const setStatus = (message, kind) => {
@@ -302,25 +317,37 @@
                 if (kind) status.classList.add(kind);
             };
 
+            const mailtoFor = (data) => {
+                const message = String(data.get("message") || "").slice(0, 1500);
+                const body = `Name: ${data.get("name") || ""}\nEmail: ${data.get("email") || ""}\n\n${message}`;
+                return `mailto:klagate@gmail.com?subject=${encodeURIComponent("Message from katrinaagate.com")}&body=${encodeURIComponent(body)}`;
+            };
+
+            const showFallback = (data) => {
+                fallback.href = mailtoFor(data);
+                fallback.hidden = false;
+            };
+
             const failureMessage = (result) => {
                 const message = (result && result.message) || "";
                 if (/activat/i.test(message)) {
-                    return "FormSubmit still needs a one-time confirmation. Open the inbox for klagate@gmail.com, click the “Activate Form” link, then send this message again.";
+                    return "FormSubmit needs a one-time confirmation before it can deliver messages. Open the inbox for klagate@gmail.com, click “Activate Form,” then send this again. Until then, the email link below will open your note in your mail app.";
                 }
-                if (/web server|HTML file/i.test(message)) {
-                    return "This form only works on the published site. Open katrinaagate.com/contact and try again.";
+                if (/web server|HTML file/i.test(message) || location.protocol === "file:") {
+                    return "This form only sends from the published site. Open katrinaagate.com/contact, or use the email link below.";
                 }
-                return message || "Something went wrong. Please try again in a moment.";
+                return message || "The form couldn’t send this. Use the email link below, and your note will open in your mail app.";
             };
 
             form.addEventListener("submit", async (event) => {
                 event.preventDefault();
                 if (form.querySelector('[name="_gotcha"]').value) return;
 
+                const data = new FormData(form);
+                fallback.hidden = true;
                 setStatus("Sending…");
                 button.disabled = true;
 
-                const data = new FormData(form);
                 const payload = {
                     name: data.get("name"),
                     email: data.get("email"),
@@ -347,9 +374,11 @@
                         setStatus("Thanks — your message is on its way.", "is-ok");
                     } else {
                         setStatus(failureMessage(result), "is-error");
+                        showFallback(data);
                     }
                 } catch (error) {
-                    setStatus("Something went wrong. Please try again in a moment.", "is-error");
+                    setStatus(failureMessage({}), "is-error");
+                    showFallback(data);
                 } finally {
                     button.disabled = false;
                 }
