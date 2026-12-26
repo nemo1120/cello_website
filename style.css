@@ -228,6 +228,22 @@ img.motif {
     align-items: center;
 }
 
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px 16px;
+}
+
+.footer-links a {
+    color: var(--muted);
+}
+
+.footer-links a:hover,
+.footer-links a[aria-current="page"] {
+    color: var(--curtain);
+}
+
 @keyframes page-rise {
     to {
         opacity: 1;
@@ -327,6 +343,12 @@ html {
         0 30px 40px rgba(0, 0, 0, 0.42),
         24px 0 34px rgba(0, 0, 0, 0.22),
         0 -18px 30px rgba(0, 0, 0, 0.24);
+}
+
+@media (max-width: 850px) {
+    .footer-links {
+        justify-content: flex-start;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

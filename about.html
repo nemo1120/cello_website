@@ -4,8 +4,42 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>About | Katrina Agate</title>
-    <link rel="stylesheet" href="style.css?v=32">
+    <title>About Katrina Agate | Cellist</title>
+    <meta name="description" content="Biography of cellist Katrina Agate, including studies with Clive Greensmith, UCSB, Carnegie Hall, Coldplay, and the Santa Barbara String Quartet.">
+    <meta name="author" content="Katrina Agate">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://katrinaagate.com/about.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#f3f0e8">
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Katrina Agate">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="About Katrina Agate | Cellist">
+    <meta property="og:description" content="Biography of cellist Katrina Agate, including studies with Clive Greensmith, UCSB, Carnegie Hall, Coldplay, and the Santa Barbara String Quartet.">
+    <meta property="og:url" content="https://katrinaagate.com/about.html">
+    <meta property="og:image" content="https://katrinaagate.com/assets/images/KatrinaPortrait.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Katrina Agate | Cellist">
+    <meta name="twitter:description" content="Biography of cellist Katrina Agate, including studies with Clive Greensmith, UCSB, Carnegie Hall, Coldplay, and the Santa Barbara String Quartet.">
+    <meta name="twitter:image" content="https://katrinaagate.com/assets/images/KatrinaPortrait.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://katrinaagate.com/#person",
+      "name": "Katrina Agate",
+      "url": "https://katrinaagate.com/",
+      "image": "https://katrinaagate.com/assets/images/KatrinaPortrait.jpg",
+      "jobTitle": "Cellist",
+      "homeLocation": { "@type": "Place", "name": "Santa Barbara, California" },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "University of California, Santa Barbara" },
+        { "@type": "CollegeOrUniversity", "name": "University of California, San Diego" }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="style.css?v=33">
     <style>
         .about-feature {
             padding-top: clamp(12px, 1.4vw, 18px);
@@ -44,6 +78,16 @@
             justify-content: center;
         }
 
+        .about-card h1 {
+            margin: 6px 0 16px;
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2rem, 4vw, 3rem);
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            color: var(--curtain);
+        }
+
         .about-card .bio-text p:last-child {
             margin-bottom: 0;
         }
@@ -67,20 +111,23 @@
 
 <body>
     <header class="site-header">
-        <nav class="nav"><a class="brand" href="index.html">Katrina Agate</a>
-            <div class="nav-links"><a href="about.html" class="active">ABOUT</a><a href="media.html">MEDIA</a><a
+        <nav class="nav" aria-label="Primary"><a class="brand" href="index.html">Katrina Agate</a>
+            <div class="nav-links"><a href="about.html" class="active" aria-current="page">ABOUT</a><a href="media.html">MEDIA</a><a
                     href="performances.html">PAST PERFORMANCES</a><a href="contact.html">CONTACT</a></div>
         </nav>
     </header>
     <main class="wrap">
         <section class="section about-feature">
             <article class="about-card" data-reveal>
-                <img class="about-image" src="assets/images/KatrinaPortrait.jpg" alt="Katrina Agate portrait">
+                <img class="about-image" src="assets/images/KatrinaPortrait.jpg" alt="Katrina Agate with her cello" width="1200" height="1080">
                 <div class="bio-text">
                     <div class="heading-with-mark">
                         <img class="word-mark word-mark-sm" src="assets/images/MinimalistCellist2-line.png" alt=""
                             aria-hidden="true">
-                        <div class="eyebrow">01 / ABOUT</div>
+                        <div>
+                            <div class="eyebrow">01 / ABOUT</div>
+                            <h1>About Me</h1>
+                        </div>
                     </div>
                     <p class="intro-copy">
                         Katrina Agate began studying the cello at the age of nine and continued her musical training at
@@ -121,7 +168,7 @@
         </section>
     </main>
     <footer class="footer">
-        <div class="wrap"><span>© 2026 Katrina Agate</span><span>ABOUT</span></div>
+        <div class="wrap"><span>© 2026 Katrina Agate</span><nav class="footer-links" aria-label="Footer"><a href="about.html" aria-current="page">About</a><a href="media.html">Media</a><a href="performances.html">Past performances</a><a href="contact.html">Contact</a></nav></div>
     </footer>
     <script src="script.js?v=21"></script>
 </body>
