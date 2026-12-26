@@ -30,6 +30,16 @@
             z-index: 3;
         }
 
+        .hero-caption {
+            display: block;
+            max-width: 28rem;
+            margin-top: 4px;
+            font-size: 0.92rem;
+            letter-spacing: 0.04em;
+            line-height: 1.45;
+            color: #f2f2ec;
+        }
+
         @media (min-width: 721px) {
             .home-hero {
                 width: min(100%, 960px);
@@ -87,6 +97,7 @@
 
         .js-reveal [data-reveal] .section-heading .eyebrow,
         .js-reveal [data-reveal] .bio-text p,
+        .js-reveal [data-reveal] .home-contact-copy,
         .js-reveal [data-reveal] .home-actions {
             opacity: 0;
             transform: translateY(16px);
@@ -123,7 +134,8 @@
             animation: home-rise 0.6s cubic-bezier(.2, .7, .2, 1) forwards 0.18s;
         }
 
-        [data-reveal].is-in .bio-text p {
+        [data-reveal].is-in .bio-text p,
+        [data-reveal].is-in .home-contact-copy {
             animation: home-rise 0.7s cubic-bezier(.2, .7, .2, 1) forwards 0.28s;
         }
 
@@ -167,16 +179,60 @@
 
         .home-about.section,
         .home-media.section,
-        .home-archive.section {
+        .home-archive.section,
+        .home-contact.section {
             padding-top: clamp(14px, 1.6vw, 22px);
             padding-bottom: clamp(10px, 1.2vw, 16px);
         }
 
+        .home-contact.section {
+            padding-bottom: clamp(36px, 5vw, 64px);
+        }
+
         .home-about .section-heading,
         .home-media .section-heading,
-        .home-archive .section-heading {
+        .home-archive .section-heading,
+        .home-contact .section-heading {
             margin-bottom: 16px;
             padding-bottom: 10px;
+        }
+
+        .home-contact-copy {
+            max-width: 42rem;
+            margin: 0 0 22px;
+            color: #555a52;
+            font-size: 1.05rem;
+        }
+
+        .home-offers {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .home-offer {
+            background: var(--bluewash);
+            border: 1px solid rgba(91, 126, 138, 0.16);
+            border-radius: 28px;
+            padding: 22px 22px 24px;
+            box-shadow: 0 16px 40px rgba(37, 41, 35, 0.05);
+        }
+
+        .home-offer h3 {
+            margin: 8px 0 10px;
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(1.25rem, 2vw, 1.55rem);
+            letter-spacing: -0.03em;
+            line-height: 1.25;
+            color: var(--curtain);
+        }
+
+        .home-offer p {
+            margin: 0;
+            color: #555a52;
+            font-size: 0.98rem;
+            line-height: 1.6;
         }
 
         .home-preview-grid,
@@ -309,13 +365,15 @@
         }
 
         .js-reveal [data-reveal] .home-portrait,
-        .js-reveal [data-reveal] .home-preview {
+        .js-reveal [data-reveal] .home-preview,
+        .js-reveal [data-reveal] .home-offer {
             opacity: 0;
             transform: translateY(16px);
         }
 
         .js-reveal [data-reveal].is-in .home-portrait,
-        .js-reveal [data-reveal].is-in .home-preview {
+        .js-reveal [data-reveal].is-in .home-preview,
+        .js-reveal [data-reveal].is-in .home-offer {
             opacity: 1;
             animation: home-rise 0.7s cubic-bezier(.2, .7, .2, 1) forwards 0.2s;
         }
@@ -327,13 +385,19 @@
             animation: none;
         }
 
-        [data-reveal].is-in .home-preview:nth-child(2) {
+        [data-reveal].is-in .home-preview:nth-child(2),
+        [data-reveal].is-in .home-offer:nth-child(2) {
             animation-delay: 0.28s;
+        }
+
+        [data-reveal].is-in .home-offer:nth-child(3) {
+            animation-delay: 0.36s;
         }
 
         @media (max-width: 850px) {
             .home-about-grid,
-            .home-preview-grid {
+            .home-preview-grid,
+            .home-offers {
                 grid-template-columns: 1fr;
             }
 
@@ -368,16 +432,20 @@
             .js-reveal [data-reveal] .section-heading .eyebrow,
             .js-reveal [data-reveal] .bio-text p,
             .js-reveal [data-reveal] .home-actions,
+            .js-reveal [data-reveal] .home-contact-copy,
             .js-reveal [data-reveal] .home-portrait,
             .js-reveal [data-reveal] .home-preview,
+            .js-reveal [data-reveal] .home-offer,
             .js-reveal [data-reveal] .home-still,
             [data-reveal] .word-mark,
             [data-reveal] .reveal-words span,
             [data-reveal] .section-heading .eyebrow,
             [data-reveal] .bio-text p,
+            [data-reveal] .home-contact-copy,
             [data-reveal] .home-actions,
             [data-reveal] .home-portrait,
             [data-reveal] .home-preview,
+            [data-reveal] .home-offer,
             [data-reveal] .home-still {
                 opacity: 1;
                 transform: none;
@@ -405,10 +473,10 @@
                 onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#778894,#303b40)';">
             <div class="hero-shade"></div>
             <div class="hero-name"><span class="hero-kicker">CELLIST · ENGINEER</span>
-                <h1>Katrina Agate</h1><span class="hero-caption"></span>
+                <h1>Katrina Agate</h1><span class="hero-caption">Available for performances, events, and teaching</span>
             </div>
             <div class="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
-            <div class="hero-index">01 / 03</div>
+            <div class="hero-index">01 / 04</div>
         </section>
         <section class="home-about section wrap" data-reveal>
             <div class="section-heading">
@@ -421,7 +489,8 @@
                 <div class="bio-text">
                     <p>I'm a professional cellist and full-time engineer in Santa Barbara. My musical work spans solo
                         performance, chamber music, and orchestral work, across genres ranging from classical to pop.
-                        This site offers a glimpse into the projects and performances I've been part of.</p>
+                        This site offers a glimpse into the projects and performances I've been part of, and a way to
+                        get in touch about performance opportunities, events, and cello lessons.</p>
                     <p class="home-credits">Recent highlights include Carnegie Hall, performances with Coldplay, and new
                         music with BROILER.</p>
                     <div class="home-actions">
@@ -485,9 +554,39 @@
                 <a class="button-link" href="performances.html">See Past Performances <span>↗</span></a>
             </div>
         </section>
+        <section class="home-contact section wrap" data-reveal>
+            <div class="section-heading">
+                <h2>
+                    <img class="word-mark" src="assets/images/MinimalistCellist2-line.png" alt="" aria-hidden="true">
+                    <span class="reveal-words"><span>Get</span> <span>in</span> <span>touch</span></span>
+                </h2><span class="eyebrow">04 / CONTACT</span>
+            </div>
+            <p class="home-contact-copy">I'm glad to hear from you about performance opportunities, events, and cello
+                lessons. Send a message and I'll get back to you.</p>
+            <div class="home-offers">
+                <article class="home-offer">
+                    <div class="eyebrow">Performances</div>
+                    <h3>Performance opportunities</h3>
+                    <p>Concerts, recitals, chamber music, and collaborations.</p>
+                </article>
+                <article class="home-offer">
+                    <div class="eyebrow">Events</div>
+                    <h3>Private events</h3>
+                    <p>Celebrations, gatherings, and other events.</p>
+                </article>
+                <article class="home-offer">
+                    <div class="eyebrow">Teaching</div>
+                    <h3>Cello lessons</h3>
+                    <p>Reach out if you're interested in studying cello.</p>
+                </article>
+            </div>
+            <div class="home-actions">
+                <a class="button-link" href="contact.html">Contact me <span>↗</span></a>
+            </div>
+        </section>
     </main>
     <footer class="footer">
-        <div class="wrap"><span>© <span id="year">2026</span> Katrina Agate</span><img class="motif motif-cello" src="assets/images/motif-cello.svg" alt="" aria-hidden="true"><span></span></div>
+        <div class="wrap"><span>© <span id="year">2026</span> Katrina Agate</span><img class="motif motif-cello" src="assets/images/motif-cello.svg" alt="" aria-hidden="true"><a href="contact.html">CONTACT</a></div>
     </footer>
     <script src="script.js?v=20"></script>
 </body>
